@@ -270,7 +270,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <h2 class="text-2xl font-bold text-slate-900">Dashboard Kas RW</h2>
-              <p class="text-sm text-slate-500">Ringkasan Arus Kas, Saldo Seluruh Pos Keuangan, Kepatuhan IPL, dan Komposisi Keuangan RW 025</p>
+              <p class="text-sm text-slate-500">Ringkasan Arus Kas, Saldo Seluruh Pos Keuangan Buku Kas RW, Kepatuhan IPL, dan Komposisi Keuangan RW 025</p>
             </div>
             <div class="flex flex-wrap items-center gap-2 no-print">
               <button id="btn-rekap-dash" onclick="openRekapPdfModal('dashboard')" class="inline-flex items-center gap-1.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-medium px-3.5 py-2.5 rounded-xl shadow-sm transition">
@@ -405,7 +405,7 @@
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                   <h3 class="font-bold text-slate-900">List Data Transaksi Kas RW</h3>
-                  <p class="text-xs text-slate-500">Daftar transaksi keuangan terbaru RW 025 berdasarkan ID, tanggal, pos keuangan, dan metode</p>
+                  <p class="text-xs text-slate-500">Daftar transaksi keuangan terbaru khusus Buku Kas RW 025 (independen dari Module Unit Usaha & IPL)</p>
                 </div>
                 <button type="button" onclick="resetDashTrxFilter()" class="self-start sm:self-auto px-3 py-1.5 text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition no-print">
                   Reset Filter
@@ -500,7 +500,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <h2 class="text-2xl font-bold text-slate-900">Buku Kas RW</h2>
-              <p class="text-sm text-slate-500">Catatan pemasukan dan pengeluaran seluruh pos keuangan RW 025</p>
+              <p class="text-sm text-slate-500">Catatan pemasukan dan pengeluaran Buku Kas RW 025 (terpisah dari transaksi Unit Usaha & IPL)</p>
             </div>
             <div class="flex flex-wrap items-center gap-2 no-print">
               <button id="btn-export-kas" onclick="exportKasExcel()" class="inline-flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-medium px-3.5 py-2.5 rounded-xl shadow-sm transition">
@@ -612,7 +612,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <h2 class="text-2xl font-bold text-slate-900">Module Unit Usaha</h2>
-              <p class="text-sm text-slate-500">Monitoring Saldo, Pemasukan, Pengeluaran & Tren Unit Usaha RW 025</p>
+              <p class="text-sm text-slate-500">Monitoring Saldo, Pemasukan, Pengeluaran & Tren Unit Usaha RW 025 (Data Terisolasi)</p>
             </div>
             <div class="flex flex-wrap items-center gap-2 no-print">
               <button id="btn-rekap-unit" onclick="openRekapPdfModal('unit')" class="inline-flex items-center gap-1.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-medium px-3.5 py-2.5 rounded-xl shadow-sm transition">
@@ -764,7 +764,7 @@
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                   <h3 class="font-bold text-slate-900">List Data Transaksi Unit Usaha</h3>
-                  <p class="text-xs text-slate-500">Riwayat transaksi keuangan seluruh unit usaha (tersimpan pada tabel UnitTransaksi)</p>
+                  <p class="text-xs text-slate-500">Riwayat transaksi keuangan khusus unit usaha (tersimpan eksklusif pada tabel UnitTransaksi)</p>
                 </div>
                 <button type="button" onclick="resetUnitTrxFilter()" class="self-start sm:self-auto px-3 py-1.5 text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition no-print">
                   Reset Filter
@@ -812,7 +812,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <h2 class="text-2xl font-bold text-slate-900">Module IPL</h2>
-              <p class="text-sm text-slate-500">Monitoring Khusus Penerimaan, Pengeluaran & Riwayat Keuangan IPL Warga</p>
+              <p class="text-sm text-slate-500">Monitoring Khusus Penerimaan, Pengeluaran & Riwayat Keuangan IPL Warga (Data Terisolasi)</p>
             </div>
             <div class="flex flex-wrap items-center gap-2 no-print">
               <button id="btn-rekap-ipl" onclick="openRekapPdfModal('ipl')" class="inline-flex items-center gap-1.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-medium px-3.5 py-2.5 rounded-xl shadow-sm transition">
@@ -988,7 +988,7 @@
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                   <h3 class="font-bold text-slate-900">List Data Transaksi Module IPL</h3>
-                  <p class="text-xs text-slate-500">Riwayat transaksi keuangan khusus IPL Warga (tersimpan pada tabel Transaksi_IPL)</p>
+                  <p class="text-xs text-slate-500">Riwayat transaksi keuangan khusus IPL Warga (tersimpan eksklusif pada tabel Transaksi_IPL)</p>
                 </div>
                 <button type="button" onclick="resetIplTrxFilter()" class="self-start sm:self-auto px-3 py-1.5 text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition no-print">
                   Reset Filter
@@ -1036,7 +1036,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <h2 class="text-2xl font-bold text-slate-900">Manajemen Akun Pengurus & Pengaturan Referensi Keuangan</h2>
-              <p class="text-sm text-slate-500">Atur akun pengurus, hak akses halaman, serta kelola daftar pilihan Pos Keuangan dan Kategori Pemasukan/Pengeluaran.</p>
+              <p class="text-sm text-slate-500">Atur akun pengurus, hak akses halaman, izin Pos Keuangan per user, serta kelola daftar pilihan Pos Keuangan dan Kategori.</p>
             </div>
             <button onclick="openAddUserModal()" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow-sm transition">
               <i data-lucide="user-plus" class="w-4 h-4"></i> Daftarkan User Baru
@@ -1052,6 +1052,7 @@
                     <th class="py-3.5 px-4">Username / Email</th>
                     <th class="py-3.5 px-4">Peran (Role)</th>
                     <th class="py-3.5 px-4">Hak Akses Halaman</th>
+                    <th class="py-3.5 px-4">Izin Pos Keuangan</th>
                     <th class="py-3.5 px-4">Fitur Izin</th>
                     <th class="py-3.5 px-4 text-right">Aksi</th>
                   </tr>
@@ -1179,7 +1180,7 @@
         <input type="hidden" id="trx-orig-tanggal" value="" />
         <div>
           <label class="block font-medium text-slate-700 mb-1">Pos Keuangan</label>
-          <select id="trx-akun" class="w-full px-3.5 py-2 border rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
+          <select id="trx-akun" required class="w-full px-3.5 py-2 border rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
@@ -1241,7 +1242,7 @@
         <input type="hidden" id="unit-trx-orig-tanggal" value="" />
         <div>
           <label class="block font-medium text-slate-700 mb-1">Pos Keuangan (Unit Usaha)</label>
-          <select id="unit-trx-akun" class="w-full px-3.5 py-2 border rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
+          <select id="unit-trx-akun" required class="w-full px-3.5 py-2 border rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
@@ -1291,7 +1292,7 @@
     </div>
   </div>
 
-  <!-- MODAL: TRANSAKSI MODULE IPL (TERPISAH DARI UNIT USAHA) -->
+  <!-- MODAL: TRANSAKSI MODULE IPL (TERPISAH DARI UNIT USAHA & KAS RW) -->
   <div id="modal-ipl-transaksi" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-4">
@@ -1303,7 +1304,7 @@
         <input type="hidden" id="ipl-trx-orig-tanggal" value="" />
         <div>
           <label class="block font-medium text-slate-700 mb-1">Pos Keuangan (IPL)</label>
-          <select id="ipl-trx-akun" class="w-full px-3.5 py-2 border rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
+          <select id="ipl-trx-akun" required class="w-full px-3.5 py-2 border rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
@@ -1427,6 +1428,20 @@
             <label class="flex items-center gap-2"><input type="checkbox" id="chk-menu-warga" value="warga" class="rounded text-emerald-600 focus:ring-emerald-500"> Data Warga</label>
             <label class="flex items-center gap-2"><input type="checkbox" id="chk-menu-users" value="users" class="rounded text-emerald-600 focus:ring-emerald-500"> Manajemen User</label>
           </div>
+        </div>
+
+        <!-- PENGATURAN IZIN POS KEUANGAN SAAT CATAT TRANSAKSI -->
+        <div class="bg-blue-50/60 p-3.5 rounded-xl border border-blue-200/80 space-y-2">
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-bold text-slate-800 uppercase tracking-wider">Izin Pilih Pos Keuangan (Catat Transaksi)</p>
+            <div class="flex items-center gap-2 text-[11px]">
+              <button type="button" onclick="toggleAllUserPosCheckboxes(true)" class="text-emerald-700 hover:underline font-semibold">Pilih Semua</button>
+              <span class="text-slate-300">|</span>
+              <button type="button" onclick="toggleAllUserPosCheckboxes(false)" class="text-slate-500 hover:underline">Kosongkan</button>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-500">User hanya dapat memilih Pos Keuangan yang dicentang saat mencatat atau mengedit laporan keuangan.</p>
+          <div id="user-pos-checkboxes-container" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs pt-1 max-h-40 overflow-y-auto"></div>
         </div>
 
         <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2">
@@ -1560,6 +1575,42 @@
       }
     }
 
+    // --- HELPER HAK AKSES POS KEUANGAN PER USER ---
+    function getUserAllowedPosList(userObj = currentUser) {
+      if (!userObj) {
+        return [];
+      }
+      if (userObj.role && userObj.role.toLowerCase().includes('admin')) {
+        return [...posKeuanganList];
+      }
+      if (Array.isArray(userObj.allowedPos)) {
+        return posKeuanganList.filter(p => userObj.allowedPos.includes(p));
+      }
+      // Fallback jika akun lama belum memiliki properti allowedPos tersimpan
+      if (userObj.permissions && Array.isArray(userObj.permissions.allowedPos)) {
+        return posKeuanganList.filter(p => userObj.permissions.allowedPos.includes(p));
+      }
+      return [...posKeuanganList];
+    }
+
+    function isPosAllowedForCurrentUser(posName) {
+      if (!currentUser) return false;
+      if (currentUser.role && currentUser.role.toLowerCase().includes('admin')) return true;
+      const allowed = getUserAllowedPosList(currentUser);
+      return allowed.some(p => p.toLowerCase() === String(posName || '').trim().toLowerCase());
+    }
+
+    function getAllowedPosForModule(moduleType) {
+      const userAllowed = getUserAllowedPosList(currentUser);
+      if (moduleType === 'unit') {
+        return userAllowed.filter(p => !p.toLowerCase().includes('ipl') && p !== 'Kas RW');
+      }
+      if (moduleType === 'ipl') {
+        return userAllowed.filter(p => p.toLowerCase().includes('ipl'));
+      }
+      return userAllowed;
+    }
+
     // --- HELPER KPI SALDO POS KEUANGAN & TOTAL KAS RW ---
     function computePosKeuanganSummary() {
       const allPosKeys = [...posKeuanganList];
@@ -1621,7 +1672,6 @@
         return 'landmark';
       };
 
-      // Kartu 1: Total Kas (Penjumlahan seluruh saldo Pos Keuangan)
       let cardsHtml = `
         <div class="bg-gradient-to-br from-emerald-900 to-teal-900 text-white p-5 rounded-2xl border border-emerald-700 shadow-sm flex flex-col justify-between">
           <div>
@@ -1637,7 +1687,6 @@
         </div>
       `;
 
-      // Kartu berikutnya: Setiap Pos Keuangan beserta subtext Pemasukan & Pengeluaran
       items.forEach(item => {
         const saldoClass = item.saldo < 0 ? 'text-rose-600' : 'text-slate-900';
         const iconName = getPosIcon(item.pos);
@@ -1657,7 +1706,6 @@
         `;
       });
 
-      // Kartu Kepatuhan IPL (Khusus halaman Dashboard Kas RW)
       if (includeKepatuhanIpl) {
         const kepatuhan = calculateCurrentMonthIplCompliance();
         cardsHtml += `
@@ -1920,6 +1968,7 @@
     }
 
     function syncPosKeuanganDropdowns() {
+      // 1. Dropdown filter tampilan tabel (tetap menampilkan semua pos relevan untuk monitoring)
       ['filter-akun-kas', 'filter-akun-dash', 'filter-akun-unit', 'filter-akun-ipl'].forEach(filterId => {
         const filterEl = document.getElementById(filterId);
         if (!filterEl) return;
@@ -1939,6 +1988,7 @@
         filterEl.value = (prevVal === 'ALL' || optionsSource.includes(prevVal)) ? prevVal : 'ALL';
       });
 
+      // 2. Dropdown filter komposisi pie chart
       [
         'dash-income-filter-pos',
         'dash-expense-filter-pos',
@@ -1965,29 +2015,43 @@
         compPosEl.value = (prevVal === 'ALL' || optionsSource.includes(prevVal)) ? prevVal : 'ALL';
       });
 
+      // 3. Dropdown input transaksi Buku Kas RW (difilter sesuai izin Pos Keuangan user aktif)
       const kasAkunEl = document.getElementById('trx-akun');
       if (kasAkunEl) {
         const prevVal = kasAkunEl.value;
-        kasAkunEl.innerHTML = posKeuanganList.map(pos => `<option value="${pos}">${pos}</option>`).join('');
-        if (prevVal && posKeuanganList.includes(prevVal)) kasAkunEl.value = prevVal;
+        const allowedKasPos = getAllowedPosForModule('kas');
+        if (allowedKasPos.length === 0) {
+          kasAkunEl.innerHTML = `<option value="" disabled selected>-- Tidak ada Pos Keuangan yang diizinkan --</option>`;
+        } else {
+          kasAkunEl.innerHTML = allowedKasPos.map(pos => `<option value="${pos}">${pos}</option>`).join('');
+          if (prevVal && allowedKasPos.includes(prevVal)) kasAkunEl.value = prevVal;
+        }
       }
 
+      // 4. Dropdown input transaksi Module Unit Usaha (difilter sesuai izin Pos Keuangan user aktif)
       const unitAkunEl = document.getElementById('unit-trx-akun');
       if (unitAkunEl) {
         const prevVal = unitAkunEl.value;
-        const unitOptions = posKeuanganList.filter(p => !p.toLowerCase().includes('ipl') && p !== 'Kas RW');
-        const listToUse = unitOptions.length > 0 ? unitOptions : posKeuanganList;
-        unitAkunEl.innerHTML = listToUse.map(pos => `<option value="${pos}">${pos}</option>`).join('');
-        if (prevVal && listToUse.includes(prevVal)) unitAkunEl.value = prevVal;
+        const allowedUnitPos = getAllowedPosForModule('unit');
+        if (allowedUnitPos.length === 0) {
+          unitAkunEl.innerHTML = `<option value="" disabled selected>-- Tidak ada Pos Unit Usaha yang diizinkan --</option>`;
+        } else {
+          unitAkunEl.innerHTML = allowedUnitPos.map(pos => `<option value="${pos}">${pos}</option>`).join('');
+          if (prevVal && allowedUnitPos.includes(prevVal)) unitAkunEl.value = prevVal;
+        }
       }
 
+      // 5. Dropdown input transaksi Module IPL (difilter sesuai izin Pos Keuangan user aktif)
       const iplAkunEl = document.getElementById('ipl-trx-akun');
       if (iplAkunEl) {
         const prevVal = iplAkunEl.value;
-        const iplOptions = posKeuanganList.filter(p => p.toLowerCase().includes('ipl'));
-        const listToUse = iplOptions.length > 0 ? iplOptions : ['IPL Warga'];
-        iplAkunEl.innerHTML = listToUse.map(pos => `<option value="${pos}">${pos}</option>`).join('');
-        if (prevVal && listToUse.includes(prevVal)) iplAkunEl.value = prevVal;
+        const allowedIplPos = getAllowedPosForModule('ipl');
+        if (allowedIplPos.length === 0) {
+          iplAkunEl.innerHTML = `<option value="" disabled selected>-- Tidak ada Pos IPL yang diizinkan --</option>`;
+        } else {
+          iplAkunEl.innerHTML = allowedIplPos.map(pos => `<option value="${pos}">${pos}</option>`).join('');
+          if (prevVal && allowedIplPos.includes(prevVal)) iplAkunEl.value = prevVal;
+        }
       }
     }
 
@@ -2076,6 +2140,13 @@
         return;
       }
       targetArr[index] = trimmed;
+      if (type === 'pos') {
+        userList.forEach(u => {
+          if (Array.isArray(u.allowedPos)) {
+            u.allowedPos = u.allowedPos.map(p => p === oldVal ? trimmed : p);
+          }
+        });
+      }
       saveMasterFinanceOptions();
       renderMasterFinanceSettings();
     }
@@ -2090,6 +2161,13 @@
       const itemName = targetArr[index];
       if (confirm(`Hapus "${itemName}" dari daftar pilihan?`)) {
         targetArr.splice(index, 1);
+        if (type === 'pos') {
+          userList.forEach(u => {
+            if (Array.isArray(u.allowedPos)) {
+              u.allowedPos = u.allowedPos.filter(p => p !== itemName);
+            }
+          });
+        }
         saveMasterFinanceOptions();
         renderMasterFinanceSettings();
       }
@@ -2126,6 +2204,7 @@
       password: '-',
       role: 'Tamu Publik (Guest)',
       menus: ['dashboard', 'iuran', 'unit-dashboard', 'ipl'],
+      allowedPos: [],
       permissions: { canEdit: false, canDelete: false, canDownload: false, canAdd: false, canRekapPdf: false }
     };
 
@@ -2143,6 +2222,7 @@
         password: 'admin123', 
         role: 'Admin RW', 
         menus: ['dashboard', 'iuran', 'kas', 'unit-dashboard', 'ipl', 'warga', 'users'],
+        allowedPos: [...DEFAULT_POS_KEUANGAN],
         permissions: { canEdit: true, canDelete: true, canDownload: true, canAdd: true, canRekapPdf: true }
       },
       { 
@@ -2152,6 +2232,7 @@
         password: 'rt01pass', 
         role: 'Bendahara RT', 
         menus: ['dashboard', 'iuran', 'ipl'],
+        allowedPos: ['IPL Warga'],
         permissions: { canEdit: false, canDelete: false, canDownload: false, canAdd: true, canRekapPdf: false }
       },
       { 
@@ -2161,7 +2242,8 @@
         password: 'usahapass', 
         role: 'Pengelola Unit Usaha', 
         menus: ['dashboard', 'unit-dashboard'],
-        permissions: { canEdit: false, canDelete: false, canDownload: false, canAdd: false, canRekapPdf: false }
+        allowedPos: ['Unit usaha kolam renang', 'Unit usaha tennis', 'Unit usaha carwash', 'Unit Usaha Cafe', 'Retribusi Parkir'],
+        permissions: { canEdit: false, canDelete: false, canDownload: false, canAdd: true, canRekapPdf: false }
       },
       { ...DEFAULT_GUEST_USER }
     ];
@@ -2446,7 +2528,7 @@
         ipl: 'Laporan Rekapitulasi Module IPL (PDF)'
       };
       const descMap = {
-        dashboard: 'Rekapitulasi saldo seluruh pos keuangan, pemasukan, pengeluaran, dan kepatuhan IPL RW 025.',
+        dashboard: 'Rekapitulasi saldo seluruh pos keuangan Buku Kas RW, pemasukan, pengeluaran, dan kepatuhan IPL RW 025.',
         unit: 'Rekapitulasi performa, komposisi pemasukan/pengeluaran, dan transaksi Unit Usaha.',
         ipl: 'Rekapitulasi keuangan IPL, kepatuhan IPL per RT, dan riwayat transaksi IPL.'
       };
@@ -2502,7 +2584,7 @@
         const kepatuhan = calculateCurrentMonthIplCompliance();
 
         const summaryRows = [
-          ['TOTAL KAS RW (Seluruh Pos Keuangan)', `${formatCurr(grandSaldo)} (Masuk: ${formatCurr(grandMasuk)} | Keluar: ${formatCurr(grandKeluar)})`],
+          ['TOTAL KAS RW (Buku Kas RW)', `${formatCurr(grandSaldo)} (Masuk: ${formatCurr(grandMasuk)} | Keluar: ${formatCurr(grandKeluar)})`],
           ...items.map(it => [`Saldo ${it.pos}`, `${formatCurr(it.saldo)} (Masuk: ${formatCurr(it.masuk)} | Keluar: ${formatCurr(it.keluar)})`]),
           ['Kepatuhan IPL Bulan Berjalan (' + formatMonthName(CURRENT_MONTH_KEY) + ')', `${kepatuhan.pct}% (${kepatuhan.lunas}/${kepatuhan.total} KK)`]
         ];
@@ -2682,8 +2764,11 @@
       return userRows.map((row, idx) => {
         let menusParsed = ['dashboard', 'iuran', 'unit-dashboard', 'ipl'];
         let permsParsed = { canEdit: false, canDelete: false, canDownload: false, canAdd: false, canRekapPdf: false };
+        let allowedPosParsed = null;
+
         const rawMenus = row["Menus"] ?? row.menus;
         const rawPerms = row["Permissions"] ?? row.permissions;
+        const rawAllowedPos = row["AllowedPos"] ?? row.allowedPos ?? row.allowed_pos;
 
         try {
           menusParsed = typeof rawMenus === 'string' ? JSON.parse(rawMenus) : (rawMenus || menusParsed);
@@ -2691,15 +2776,34 @@
         try {
           const parsedObj = typeof rawPerms === 'string' ? JSON.parse(rawPerms) : (rawPerms || {});
           permsParsed = { ...permsParsed, ...parsedObj };
+          if (Array.isArray(parsedObj.allowedPos)) {
+            allowedPosParsed = parsedObj.allowedPos;
+          }
         } catch (e) {}
+        if (rawAllowedPos !== undefined && rawAllowedPos !== null) {
+          try {
+            const parsedPos = typeof rawAllowedPos === 'string' ? JSON.parse(rawAllowedPos) : rawAllowedPos;
+            if (Array.isArray(parsedPos)) allowedPosParsed = parsedPos;
+          } catch (e) {}
+        }
+
+        const roleStr = String(row["Role"] ?? row.role ?? 'Pengurus').trim();
+        if (!Array.isArray(allowedPosParsed)) {
+          if (roleStr === 'Tamu Publik (Guest)') {
+            allowedPosParsed = [];
+          } else {
+            allowedPosParsed = [...posKeuanganList];
+          }
+        }
 
         return {
           id: String(row["ID"] ?? row.id ?? `USR-0${idx + 1}`).trim(),
           nama: String(row["Nama"] ?? row.nama ?? '').trim(),
           email: String(row["Email"] ?? row.email ?? '').trim(),
           password: String(row["Password"] ?? row.password ?? '').trim(),
-          role: String(row["Role"] ?? row.role ?? 'Pengurus').trim(),
+          role: roleStr,
           menus: Array.isArray(menusParsed) ? menusParsed : ['dashboard', 'iuran', 'unit-dashboard', 'ipl'],
+          allowedPos: allowedPosParsed,
           permissions: permsParsed
         };
       }).filter(u => u.nama !== '');
@@ -2849,15 +2953,22 @@
     }
 
     function serializeUsersForRpc(list) {
-      return (list || []).map(u => ({
-        "ID": u.id,
-        "Nama": u.nama,
-        "Email": u.email || '',
-        "Password": u.password || '',
-        "Role": u.role || 'Pengurus',
-        "Menus": Array.isArray(u.menus) ? u.menus : [],
-        "Permissions": u.permissions || {}
-      }));
+      return (list || []).map(u => {
+        const allowedPosArr = Array.isArray(u.allowedPos) ? u.allowedPos : [...posKeuanganList];
+        return {
+          "ID": u.id,
+          "Nama": u.nama,
+          "Email": u.email || '',
+          "Password": u.password || '',
+          "Role": u.role || 'Pengurus',
+          "Menus": Array.isArray(u.menus) ? u.menus : [],
+          "AllowedPos": allowedPosArr,
+          "Permissions": {
+            ...(u.permissions || {}),
+            allowedPos: allowedPosArr
+          }
+        };
+      });
     }
 
     async function saveDataToCloud() {
@@ -3560,7 +3671,7 @@
       lucide.createIcons();
     }
 
-    // --- MODULE UNIT USAHA ---
+    // --- MODULE UNIT USAHA (TERISOLASI PENUH) ---
     function renderUnitDashboard() {
       const keyword = document.getElementById('search-unit-trx').value.toLowerCase();
       const metodeFilterEl = document.getElementById('filter-metode-unit');
@@ -3805,7 +3916,7 @@
       lucide.createIcons();
     }
 
-    // --- MODULE IPL ---
+    // --- MODULE IPL (TERISOLASI PENUH) ---
     function renderIplModule() {
       const keyword = document.getElementById('search-ipl-mod-trx').value.toLowerCase();
       const metodeFilterEl = document.getElementById('filter-metode-ipl');
@@ -3861,9 +3972,9 @@
       document.getElementById('ipl-mod-kpi-in').textContent = formatCurr(totalIn);
       document.getElementById('ipl-mod-kpi-out').textContent = formatCurr(totalOut);
 
-      const kepatuhan = calculateCurrentMonthIplCompliance();
-      document.getElementById('ipl-mod-kpi-kepatuhan').textContent = `${kepatuhan.pct}%`;
-      document.getElementById('ipl-mod-kpi-kepatuhan-detail').textContent = `Bulan berjalan: ${formatMonthName(kepatuhan.monthKey)} (${kepatuhan.lunas}/${kepatuhan.total} KK)`;
+      const kepatuhanIpl = calculateCurrentMonthIplCompliance();
+      document.getElementById('ipl-mod-kpi-kepatuhan').textContent = `${kepatuhanIpl.pct}%`;
+      document.getElementById('ipl-mod-kpi-kepatuhan-detail').textContent = `Bulan berjalan: ${formatMonthName(kepatuhanIpl.monthKey)} (${kepatuhanIpl.lunas}/${kepatuhanIpl.total} KK)`;
 
       const chartContainer = document.getElementById('ipl-cashflow-chart');
       let chartData = [];
@@ -3913,13 +4024,13 @@
         `;
       }).join('');
 
-      const rtMonthInput = document.getElementById('ipl-rt-progress-month').value || CURRENT_MONTH_KEY;
-      document.getElementById('ipl-rt-progress-subtitle').textContent = `Periode: ${formatMonthName(rtMonthInput)}`;
+      const iplRtMonthInput = document.getElementById('ipl-rt-progress-month').value || CURRENT_MONTH_KEY;
+      document.getElementById('ipl-rt-progress-subtitle').textContent = `Periode: ${formatMonthName(iplRtMonthInput)}`;
 
       const rts = Array.from({length: 9}, (_, i) => `RT 0${i+1}`);
       document.getElementById('ipl-rt-progress-list').innerHTML = rts.map(rt => {
         const rtw = wargaList.filter(w => w.rt === rt);
-        const lunasRt = rtw.filter(w => w.iuran && w.iuran[rtMonthInput]).length;
+        const lunasRt = rtw.filter(w => w.iuran && w.iuran[iplRtMonthInput]).length;
         const pct = rtw.length > 0 ? Math.round((lunasRt / rtw.length) * 100) : 0;
         return `
           <div>
@@ -3943,7 +4054,7 @@
         let matchPos = iplIncomePos === 'ALL' || t.akun === iplIncomePos;
         if (t.tipe === 'MASUK' && tDate.startsWith(iplIncomeMonth) && matchPos) {
           let nom = Number(t.nominal) || 0;
-          let cat = t.kategori || 'IPL Warga';
+          let cat = t.kategori || 'Lain-lain';
           iplIncomeCats[cat] = (iplIncomeCats[cat] || 0) + nom;
           totalIplIncome += nom;
         }
@@ -3988,8 +4099,8 @@
 
       const canEdit = hasPermission('canEdit');
       const canDelete = hasPermission('canDelete');
-      const thAksiIpl = document.getElementById('th-aksi-ipl-mod');
-      if (thAksiIpl) thAksiIpl.style.display = (canEdit || canDelete) ? '' : 'none';
+      const thAksiIplMod = document.getElementById('th-aksi-ipl-mod');
+      if (thAksiIplMod) thAksiIplMod.style.display = (canEdit || canDelete) ? '' : 'none';
 
       const isIplDefaultUnfiltered = !keyword && akunFilter === 'ALL' && metodeFilter === 'ALL' && !startIplDate && !endIplDate;
       const displayIplTrx = isIplDefaultUnfiltered
@@ -4028,84 +4139,91 @@
     // --- MATRIKS IURAN ---
     function renderIuran() {
       const rtFilter = document.getElementById('filter-rt-iuran').value;
-      const keyword = document.getElementById('filter-blok-iuran').value.toLowerCase();
+      const blokQuery = document.getElementById('filter-blok-iuran').value.toLowerCase();
       const activeMonths = getActiveIuranMonthsList();
 
-      let badgeText = `Periode Tampil: <strong>${iuranRangeStart} s/d ${iuranRangeEnd}</strong>`;
-      if (iuranFilterMode === 'daily') {
-        badgeText += ` <span class="text-[11px] text-emerald-700 ml-1">(Mode Tanggal: klik pada kotak bulan untuk menandai pembayaran beserta tanggalnya)</span>`;
-      }
-      document.getElementById('iuran-active-filter-badge').innerHTML = badgeText;
+      document.getElementById('iuran-active-filter-badge').innerHTML = `Periode Tampil: <strong>${iuranRangeStart} s/d ${iuranRangeEnd}</strong> (${activeMonths.length} bulan)`;
 
-      const baseMonths = {'01':'Jan','02':'Feb','03':'Mar','04':'Apr','05':'Mei','06':'Jun','07':'Jul','08':'Agu','09':'Sep','10':'Okt','11':'Nov','12':'Des'};
-      let theadHtml = `
-        <th class="py-3 px-4">Warga / Blok</th>
-        <th class="py-3 px-3">RT</th>
-      `;
-      activeMonths.forEach(m => {
-        let [yr, mn] = m.split('-');
-        theadHtml += `<th class="py-3 px-2 text-center">${baseMonths[mn]} '${yr.slice(-2)}</th>`;
-      });
-      document.getElementById('matrix-thead-row').innerHTML = theadHtml;
+      const theadRow = document.getElementById('matrix-thead-row');
+      theadRow.innerHTML = `<th class="py-3.5 px-4 sticky left-0 bg-slate-50 z-10 min-w-[200px]">Nama & Blok Warga</th>` + 
+        activeMonths.map(m => `<th class="py-3.5 px-3 text-center whitespace-nowrap">${m}</th>`).join('');
 
-      const canAddOrEdit = hasPermission('canAdd') || hasPermission('canEdit');
       const filtered = wargaList.filter(w => {
         const matchRt = rtFilter === 'ALL' || w.rt === rtFilter;
-        const matchKey = !keyword || (w.nama && w.nama.toLowerCase().includes(keyword)) || (w.blok && w.blok.toLowerCase().includes(keyword));
-        return matchRt && matchKey;
+        const matchBlok = w.blok.toLowerCase().includes(blokQuery) || w.nama.toLowerCase().includes(blokQuery);
+        return matchRt && matchBlok;
       });
 
-      document.getElementById('table-iuran-body').innerHTML = filtered.map(w => {
-        let cells = activeMonths.map(m => {
-          const iuranEntry = w.iuran && w.iuran[m];
-          const isPaid = Boolean(iuranEntry);
-          const paidDateStr = typeof iuranEntry === 'string' && iuranEntry.length > 4 ? iuranEntry : '';
-          const cursorClass = canAddOrEdit ? 'cursor-pointer hover:scale-110 transition' : 'cursor-default opacity-85';
-          const titleAttr = paidDateStr ? `Dibayar tgl: ${paidDateStr}` : (isPaid ? 'Lunas' : 'Belum Bayar');
+      const canEditIuran = hasPermission('canEdit') || hasPermission('canAdd');
 
-          return `<td class="py-3 px-2 text-center">
-            <button onclick="toggleIuran('${w.id}', '${m}')" title="${titleAttr}" class="w-7 h-7 rounded-lg font-bold text-xs ${isPaid?'bg-emerald-100 text-emerald-700':'bg-slate-100 text-slate-400'} ${cursorClass}">${isPaid?'✓':'·'}</button>
-          </td>`;
+      document.getElementById('table-iuran-body').innerHTML = filtered.map(w => {
+        const checks = activeMonths.map(m => {
+          const isPaid = w.iuran && w.iuran[m];
+          return `
+            <td class="py-3 px-3 text-center">
+              <button ${canEditIuran ? `onclick="toggleIuran('${w.id}', '${m}')"` : 'disabled'} title="${isPaid ? 'Lunas' : 'Belum'}" class="w-7 h-7 rounded-lg inline-flex items-center justify-center transition ${isPaid ? 'bg-emerald-100 text-emerald-700 font-bold' : 'bg-slate-100 text-slate-400'} ${canEditIuran ? 'hover:scale-105 cursor-pointer' : 'cursor-not-allowed opacity-80'}">
+                <i data-lucide="${isPaid ? 'check' : 'minus'}" class="w-4 h-4"></i>
+              </button>
+            </td>
+          `;
         }).join('');
+
         return `
-          <tr>
-            <td class="py-3 px-4"><div class="font-medium">${w.nama}</div><div class="text-xs text-slate-500">${w.blok}</div></td>
-            <td class="py-3 px-3"><span class="px-2 py-0.5 text-xs rounded bg-slate-100">${w.rt}</span></td>
-            ${cells}
+          <tr class="hover:bg-slate-50">
+            <td class="py-3 px-4 sticky left-0 bg-white z-10 border-r border-slate-100">
+              <div class="font-semibold text-slate-900">${w.nama}</div>
+              <div class="text-xs text-slate-500">${w.rt} • Blok ${w.blok}</div>
+            </td>
+            ${checks}
           </tr>
         `;
       }).join('');
+      lucide.createIcons();
     }
 
     async function toggleIuran(wargaId, bulanKey) {
-      if (!hasPermission('canAdd') && !hasPermission('canEdit')) {
-        alert('Akses Ditolak: Anda tidak memiliki izin untuk mengubah status iuran IPL.');
+      if (!hasPermission('canEdit') && !hasPermission('canAdd')) {
+        alert('Akses Ditolak: Anda tidak memiliki izin untuk memperbarui status iuran IPL.');
         return;
       }
-      const w = wargaList.find(x => x.id === wargaId);
-      if (!w) return;
-      if (!w.iuran) w.iuran = {};
 
-      if (w.iuran[bulanKey]) {
-        delete w.iuran[bulanKey];
-      } else {
-        let chosenDate = `${bulanKey}-10`;
-        if (iuranFilterMode === 'daily') {
-          const defaultTgl = (iuranRangeStart && iuranRangeStart.startsWith(bulanKey)) ? iuranRangeStart : `${bulanKey}-10`;
-          const inputTgl = prompt(`Masukkan tanggal pembayaran IPL untuk ${w.nama} (${bulanKey}) [YYYY-MM-DD]:`, defaultTgl);
-          if (inputTgl === null) return;
-          chosenDate = inputTgl.trim() || defaultTgl;
+      const w = wargaList.find(item => String(item.id) === String(wargaId));
+      if (w) {
+        if (!w.iuran) w.iuran = {};
+        const wasPaid = !!w.iuran[bulanKey];
+        const nowPaid = !wasPaid;
+        w.iuran[bulanKey] = nowPaid;
+
+        if (nowPaid) {
+          const autoDesc = `Iuran IPL Warga (${w.nama} - ${w.rt} Blok ${w.blok}) periode ${bulanKey}`;
+          const newIplTrx = {
+            id: generateUniqueTransactionId('IPL'),
+            tanggal: new Date().toISOString().slice(0, 10),
+            tipe: 'MASUK',
+            akun: 'IPL Warga',
+            kategori: 'IPL Warga',
+            nominal: 100000,
+            keterangan: autoDesc,
+            pelapor: currentUser ? currentUser.nama : 'System',
+            metode: 'Cash',
+            bukti: '',
+            buktiNama: ''
+          };
+          // HANYA ditambahkan ke iplTransaksiList (tidak menyentuh transaksiList / Buku Kas RW maupun unitTransaksiList)
+          iplTransaksiList.push(newIplTrx);
+          refreshAll();
+          await Promise.all([
+            saveDataToCloud(),
+            syncAllIplTransaksiCloud()
+          ]);
+        } else {
+          refreshAll();
+          await saveDataToCloud();
         }
-        w.iuran[bulanKey] = chosenDate;
       }
-
-      renderIuran();
-      renderDashboard();
-      renderIplModule();
-      await saveDataToCloud();
     }
 
-    // --- BUKU KAS RW ---
+    // --- BUKU KAS RW (TERISOLASI PENUH) ---
     function renderKas() {
       renderPosKeuanganKpiGrid('kas-kpi-grid', { includeKepatuhanIpl: false });
 
@@ -4117,37 +4235,37 @@
       const startKasDate = document.getElementById('filter-date-start-kas')?.value || '';
       const endKasDate = document.getElementById('filter-date-end-kas')?.value || '';
 
-      const canEdit = hasPermission('canEdit');
-      const canDelete = hasPermission('canDelete');
-      const thAksi = document.getElementById('th-aksi-kas');
-      if (thAksi) thAksi.style.display = (canEdit || canDelete) ? '' : 'none';
-
-      let filtered = transaksiList.filter(t => {
+      const filtered = transaksiList.filter(t => {
         const normMetode = normalizeMetode(t.metode);
         const matchDate = isDateInRange(t.tanggal, startKasDate, endKasDate);
         const matchAkun = akunFilter === 'ALL' || t.akun === akunFilter;
         const matchTipe = tipeFilter === 'ALL' || t.tipe === tipeFilter;
         const matchMetode = metodeFilter === 'ALL' || normMetode === metodeFilter;
-        const matchKey = !keyword ||
+        const matchKeyword = !keyword ||
           (t.id && t.id.toLowerCase().includes(keyword)) ||
           (t.keterangan && t.keterangan.toLowerCase().includes(keyword)) ||
           (t.kategori && t.kategori.toLowerCase().includes(keyword)) ||
           (t.pelapor && t.pelapor.toLowerCase().includes(keyword)) ||
           normMetode.toLowerCase().includes(keyword);
-        return matchDate && matchAkun && matchTipe && matchMetode && matchKey;
+        return matchDate && matchAkun && matchTipe && matchMetode && matchKeyword;
       });
 
-      const isKasDefaultUnfiltered = !keyword && akunFilter === 'ALL' && tipeFilter === 'ALL' && metodeFilter === 'ALL' && !startKasDate && !endKasDate;
-      const displayTrx = isKasDefaultUnfiltered
+      const canEdit = hasPermission('canEdit');
+      const canDelete = hasPermission('canDelete');
+      const thAksiKas = document.getElementById('th-aksi-kas');
+      if (thAksiKas) thAksiKas.style.display = (canEdit || canDelete) ? '' : 'none';
+
+      const isKasDefaultUnfiltered = akunFilter === 'ALL' && tipeFilter === 'ALL' && metodeFilter === 'ALL' && !keyword && !startKasDate && !endKasDate;
+      const displayKasTrx = isKasDefaultUnfiltered
         ? getDefaultLatestMonthRecentTransactions(filtered, 10)
         : filtered.slice().reverse();
 
-      const bodyEl = document.getElementById('table-kas-body');
-      if (displayTrx.length === 0) {
+      const kasBodyEl = document.getElementById('table-kas-body');
+      if (displayKasTrx.length === 0) {
         const colSpan = (canEdit || canDelete) ? 9 : 8;
-        bodyEl.innerHTML = `<tr><td colspan="${colSpan}" class="py-6 text-center text-xs text-slate-400 italic">Tidak ada data transaksi kas RW yang sesuai dengan filter.</td></tr>`;
+        kasBodyEl.innerHTML = `<tr><td colspan="${colSpan}" class="py-6 text-center text-xs text-slate-400 italic">Tidak ada data transaksi kas yang sesuai dengan filter.</td></tr>`;
       } else {
-        bodyEl.innerHTML = displayTrx.map(t => `
+        kasBodyEl.innerHTML = displayKasTrx.map(t => `
           <tr class="hover:bg-slate-50 transition">
             <td class="py-3 px-4 text-xs font-mono font-semibold text-slate-600 whitespace-nowrap">${t.id}</td>
             <td class="py-3 px-4 text-xs font-mono text-slate-500 whitespace-nowrap">${formatDate(t.tanggal)}</td>
@@ -4171,383 +4289,517 @@
       lucide.createIcons();
     }
 
-    function setModalDateLockState(inputId, lockNoteId, isEditMode, lockedDateValue = '') {
-      const inputEl = document.getElementById(inputId);
-      const noteEl = document.getElementById(lockNoteId);
-      if (!inputEl) return;
-
-      if (isEditMode) {
-        const cleanLocked = normalizeDateForInput(lockedDateValue, '2026-11-20');
-        inputEl.value = cleanLocked;
-        inputEl.disabled = true;
-        inputEl.readOnly = true;
-        if (noteEl) noteEl.classList.remove('hidden');
-      } else {
-        inputEl.disabled = false;
-        inputEl.readOnly = false;
-        if (lockedDateValue) inputEl.value = normalizeDateForInput(lockedDateValue, '2026-11-20');
-        if (noteEl) noteEl.classList.add('hidden');
-      }
-    }
-
-    // --- CRUD TRANSAKSI BUKU KAS RW ---
     function openAddTransaksiModal() {
       if (!hasPermission('canAdd')) {
         alert('Akses Ditolak: Anda tidak memiliki izin untuk mencatat transaksi.');
         return;
       }
-      syncPosKeuanganDropdowns();
+      const allowedKasPos = getAllowedPosForModule('kas');
+      if (allowedKasPos.length === 0) {
+        alert('Akses Ditolak: Akun Anda belum memiliki izin untuk memilih Pos Keuangan pada Buku Kas RW. Hubungi Admin RW.');
+        return;
+      }
+
       document.getElementById('trx-modal-title').textContent = 'Catat Laporan Keuangan Kas RW';
       document.getElementById('trx-edit-id').value = '';
       document.getElementById('trx-orig-tanggal').value = '';
-      document.getElementById('trx-akun').value = posKeuanganList[0] || 'Kas RW';
+      syncPosKeuanganDropdowns();
+      document.getElementById('trx-akun').value = allowedKasPos[0];
       document.getElementById('trx-tipe').value = 'MASUK';
       document.getElementById('trx-metode').value = 'Cash';
-      setModalDateLockState('trx-tanggal', 'trx-tanggal-lock-note', false, '2026-11-20');
       updateKategoriOptions();
+
+      const tglInput = document.getElementById('trx-tanggal');
+      tglInput.value = new Date().toISOString().slice(0, 10);
+      tglInput.disabled = false;
+      tglInput.readOnly = false;
+      document.getElementById('trx-tanggal-lock-note').classList.add('hidden');
+
       document.getElementById('trx-nominal').value = '';
       document.getElementById('trx-keterangan').value = '';
-      resetFormBukti('trx', '', '');
+      resetFormBukti('trx');
       openModal('modal-transaksi');
     }
 
-    function openEditTransaksiModal(trxId) {
+    function openEditTransaksiModal(id) {
       if (!hasPermission('canEdit')) {
         alert('Akses Ditolak: Anda tidak memiliki izin untuk mengedit transaksi.');
         return;
       }
-      const t = transaksiList.find(x => x.id === trxId);
+      const t = transaksiList.find(item => String(item.id) === String(id));
       if (!t) return;
-      syncPosKeuanganDropdowns();
-      const lockedDate = normalizeDateForInput(t.tanggal, '2026-11-20');
-      document.getElementById('trx-modal-title').textContent = 'Edit Laporan Keuangan Kas RW';
+      if (!isPosAllowedForCurrentUser(t.akun)) {
+        alert(`Akses Ditolak: Anda tidak memiliki izin untuk mengedit transaksi pada Pos Keuangan "${t.akun}".`);
+        return;
+      }
+
+      document.getElementById('trx-modal-title').textContent = 'Edit Transaksi Kas RW';
       document.getElementById('trx-edit-id').value = t.id;
-      document.getElementById('trx-orig-tanggal').value = lockedDate;
-      document.getElementById('trx-akun').value = t.akun || (posKeuanganList[0] || 'Kas RW');
-      document.getElementById('trx-tipe').value = t.tipe || 'MASUK';
+      syncPosKeuanganDropdowns();
+      const akunEl = document.getElementById('trx-akun');
+      if (![...akunEl.options].some(opt => opt.value === t.akun)) {
+        akunEl.insertAdjacentHTML('afterbegin', `<option value="${t.akun}">${t.akun}</option>`);
+      }
+      akunEl.value = t.akun;
+      document.getElementById('trx-tipe').value = t.tipe;
       document.getElementById('trx-metode').value = normalizeMetode(t.metode);
-      setModalDateLockState('trx-tanggal', 'trx-tanggal-lock-note', true, lockedDate);
       updateKategoriOptions(t.kategori);
+
+      const lockedDate = normalizeDateForInput(t.tanggal, '2026-11-20');
+      document.getElementById('trx-orig-tanggal').value = lockedDate;
+      const tglInput = document.getElementById('trx-tanggal');
+      tglInput.value = lockedDate;
+      tglInput.disabled = true;
+      tglInput.readOnly = true;
+      document.getElementById('trx-tanggal-lock-note').classList.remove('hidden');
+
       document.getElementById('trx-nominal').value = t.nominal;
       document.getElementById('trx-keterangan').value = t.keterangan;
       resetFormBukti('trx', t.bukti || '', t.buktiNama || '');
       openModal('modal-transaksi');
     }
 
-    async function deleteTransaksi(trxId) {
-      if (!hasPermission('canDelete')) {
-        alert('Akses Ditolak: Anda tidak memiliki izin untuk menghapus transaksi.');
-        return;
-      }
-      if (!confirm('Hapus transaksi ini secara permanen?')) return;
-      transaksiList = deduplicateById(transaksiList.filter(t => t.id !== trxId));
-      refreshAll();
-      await syncAllTransaksiCloud();
-    }
-
     async function handleSaveTransaksi(e) {
       e.preventDefault();
       const editId = document.getElementById('trx-edit-id').value;
-      const origTanggal = document.getElementById('trx-orig-tanggal').value;
-      const isEditing = Boolean(editId);
+      const pelaporName = currentUser ? currentUser.nama : 'System';
 
-      if (isEditing && !hasPermission('canEdit')) {
-        alert('Akses Ditolak: Anda tidak memiliki izin untuk mengedit transaksi.');
+      if (editId && !hasPermission('canEdit')) {
+        alert('Akses Ditolak: Tidak memiliki izin edit.');
         return;
       }
-      if (!isEditing && !hasPermission('canAdd')) {
-        alert('Akses Ditolak: Anda tidak memiliki izin untuk menambah transaksi.');
+      if (!editId && !hasPermission('canAdd')) {
+        alert('Akses Ditolak: Tidak memiliki izin tambah transaksi.');
         return;
       }
 
-      const payload = {
-        akun: document.getElementById('trx-akun').value,
-        tipe: document.getElementById('trx-tipe').value,
-        metode: normalizeMetode(document.getElementById('trx-metode').value),
-        tanggal: isEditing ? normalizeDateForInput(origTanggal, '2026-11-20') : normalizeDateForInput(document.getElementById('trx-tanggal').value, '2026-11-20'),
-        kategori: document.getElementById('trx-kategori').value,
-        nominal: Number(document.getElementById('trx-nominal').value),
-        keterangan: document.getElementById('trx-keterangan').value,
-        bukti: formBuktiState.trx.dataUrl || '',
-        buktiNama: formBuktiState.trx.fileName || ''
-      };
+      const akunVal = document.getElementById('trx-akun').value;
+      if (!akunVal || !isPosAllowedForCurrentUser(akunVal)) {
+        alert('Akses Ditolak: Anda tidak memiliki izin untuk memilih Pos Keuangan tersebut.');
+        return;
+      }
+
+      const tipeVal = document.getElementById('trx-tipe').value;
+      const metodeVal = normalizeMetode(document.getElementById('trx-metode').value);
+      const kategoriVal = document.getElementById('trx-kategori').value;
+      const nominalVal = parseInt(document.getElementById('trx-nominal').value, 10) || 0;
+      const ketVal = document.getElementById('trx-keterangan').value;
+      const buktiVal = formBuktiState.trx.dataUrl || '';
+      const buktiNamaVal = formBuktiState.trx.fileName || '';
 
       if (editId) {
-        const idx = transaksiList.findIndex(x => x.id === editId);
+        const idx = transaksiList.findIndex(item => String(item.id) === String(editId));
         if (idx !== -1) {
-          transaksiList[idx] = { ...transaksiList[idx], ...payload, id: editId, tanggal: payload.tanggal };
+          const preservedDate = formatDate(transaksiList[idx].tanggal) || document.getElementById('trx-orig-tanggal').value || '2026-11-20';
+          transaksiList[idx] = {
+            ...transaksiList[idx],
+            akun: akunVal,
+            tipe: tipeVal,
+            metode: metodeVal,
+            tanggal: preservedDate,
+            kategori: kategoriVal,
+            nominal: nominalVal,
+            keterangan: ketVal,
+            bukti: buktiVal,
+            buktiNama: buktiNamaVal
+          };
         }
       } else {
-        transaksiList.push({
+        const tanggalVal = document.getElementById('trx-tanggal').value;
+        const newTrx = {
           id: generateUniqueTransactionId('TRX'),
-          ...payload,
-          pelapor: currentUser ? currentUser.nama : 'System'
-        });
+          tanggal: tanggalVal,
+          tipe: tipeVal,
+          akun: akunVal,
+          kategori: kategoriVal,
+          nominal: nominalVal,
+          keterangan: ketVal,
+          pelapor: pelaporName,
+          metode: metodeVal,
+          bukti: buktiVal,
+          buktiNama: buktiNamaVal
+        };
+        // HANYA ditambahkan ke transaksiList (Buku Kas RW), tidak menyentuh unitTransaksiList maupun iplTransaksiList
+        transaksiList.push(newTrx);
       }
 
-      transaksiList = deduplicateById(transaksiList);
       closeModal('modal-transaksi');
       refreshAll();
       await syncAllTransaksiCloud();
     }
 
-    // --- CRUD TRANSAKSI UNIT USAHA ---
+    async function deleteTransaksi(id) {
+      if (!hasPermission('canDelete')) {
+        alert('Akses Ditolak: Anda tidak memiliki izin untuk menghapus transaksi.');
+        return;
+      }
+      const targetTrx = transaksiList.find(t => String(t.id) === String(id));
+      if (!targetTrx) return;
+      if (!isPosAllowedForCurrentUser(targetTrx.akun)) {
+        alert(`Akses Ditolak: Anda tidak memiliki izin untuk menghapus transaksi pada Pos Keuangan "${targetTrx.akun}".`);
+        return;
+      }
+
+      if (confirm('Hapus transaksi ini dari Buku Kas RW?')) {
+        transaksiList = transaksiList.filter(t => String(t.id) !== String(id));
+        refreshAll();
+        await syncAllTransaksiCloud();
+      }
+    }
+
+    // --- CRUD TRANSAKSI MODULE UNIT USAHA (TERISOLASI PENUH) ---
     function openAddUnitTrxModal() {
       if (!hasPermission('canAdd')) {
         alert('Akses Ditolak: Anda tidak memiliki izin untuk mencatat transaksi unit usaha.');
         return;
       }
-      syncPosKeuanganDropdowns();
+      const allowedUnitPos = getAllowedPosForModule('unit');
+      if (allowedUnitPos.length === 0) {
+        alert('Akses Ditolak: Akun Anda belum memiliki izin untuk memilih Pos Keuangan pada Module Unit Usaha. Hubungi Admin RW.');
+        return;
+      }
+
       document.getElementById('unit-trx-modal-title').textContent = 'Catat Laporan Keuangan Unit Usaha';
       document.getElementById('unit-trx-edit-id').value = '';
       document.getElementById('unit-trx-orig-tanggal').value = '';
-      const unitAkunEl = document.getElementById('unit-trx-akun');
-      if (unitAkunEl && unitAkunEl.options.length > 0) unitAkunEl.selectedIndex = 0;
+      syncPosKeuanganDropdowns();
+      document.getElementById('unit-trx-akun').value = allowedUnitPos[0];
       document.getElementById('unit-trx-tipe').value = 'MASUK';
       document.getElementById('unit-trx-metode').value = 'Cash';
-      setModalDateLockState('unit-trx-tanggal', 'unit-trx-tanggal-lock-note', false, '2026-11-20');
       updateUnitKategoriOptions();
+
+      const tglInput = document.getElementById('unit-trx-tanggal');
+      tglInput.value = new Date().toISOString().slice(0, 10);
+      tglInput.disabled = false;
+      tglInput.readOnly = false;
+      document.getElementById('unit-trx-tanggal-lock-note').classList.add('hidden');
+
       document.getElementById('unit-trx-nominal').value = '';
       document.getElementById('unit-trx-keterangan').value = '';
-      resetFormBukti('unit', '', '');
+      resetFormBukti('unit');
       openModal('modal-unit-transaksi');
     }
 
-    function openEditUnitTrxModal(trxId) {
+    function openEditUnitTrxModal(id) {
       if (!hasPermission('canEdit')) {
         alert('Akses Ditolak: Anda tidak memiliki izin untuk mengedit transaksi unit usaha.');
         return;
       }
-      const t = unitTransaksiList.find(x => x.id === trxId);
+      const t = unitTransaksiList.find(item => String(item.id) === String(id));
       if (!t) return;
-      syncPosKeuanganDropdowns();
-      const lockedDate = normalizeDateForInput(t.tanggal, '2026-11-20');
-      document.getElementById('unit-trx-modal-title').textContent = 'Edit Laporan Keuangan Unit Usaha';
+      if (!isPosAllowedForCurrentUser(t.akun)) {
+        alert(`Akses Ditolak: Anda tidak memiliki izin untuk mengedit transaksi pada Pos Keuangan "${t.akun}".`);
+        return;
+      }
+
+      document.getElementById('unit-trx-modal-title').textContent = 'Edit Transaksi Unit Usaha';
       document.getElementById('unit-trx-edit-id').value = t.id;
-      document.getElementById('unit-trx-orig-tanggal').value = lockedDate;
-      document.getElementById('unit-trx-akun').value = t.akun || 'Unit usaha kolam renang';
-      document.getElementById('unit-trx-tipe').value = t.tipe || 'MASUK';
+      syncPosKeuanganDropdowns();
+      const akunEl = document.getElementById('unit-trx-akun');
+      if (![...akunEl.options].some(opt => opt.value === t.akun)) {
+        akunEl.insertAdjacentHTML('afterbegin', `<option value="${t.akun}">${t.akun}</option>`);
+      }
+      akunEl.value = t.akun;
+      document.getElementById('unit-trx-tipe').value = t.tipe;
       document.getElementById('unit-trx-metode').value = normalizeMetode(t.metode);
-      setModalDateLockState('unit-trx-tanggal', 'unit-trx-tanggal-lock-note', true, lockedDate);
       updateUnitKategoriOptions(t.kategori);
+
+      const lockedDate = normalizeDateForInput(t.tanggal, '2026-11-20');
+      document.getElementById('unit-trx-orig-tanggal').value = lockedDate;
+      const tglInput = document.getElementById('unit-trx-tanggal');
+      tglInput.value = lockedDate;
+      tglInput.disabled = true;
+      tglInput.readOnly = true;
+      document.getElementById('unit-trx-tanggal-lock-note').classList.remove('hidden');
+
       document.getElementById('unit-trx-nominal').value = t.nominal;
       document.getElementById('unit-trx-keterangan').value = t.keterangan;
       resetFormBukti('unit', t.bukti || '', t.buktiNama || '');
       openModal('modal-unit-transaksi');
     }
 
-    async function deleteUnitTrx(trxId) {
-      if (!hasPermission('canDelete')) {
-        alert('Akses Ditolak: Anda tidak memiliki izin untuk menghapus transaksi unit usaha.');
-        return;
-      }
-      if (!confirm('Hapus transaksi unit usaha ini?')) return;
-      unitTransaksiList = deduplicateById(unitTransaksiList.filter(t => t.id !== trxId));
-      transaksiList = deduplicateById(transaksiList.filter(t => t.id !== trxId));
-      refreshAll();
-      await Promise.all([syncAllUnitTransaksiCloud(), syncAllTransaksiCloud()]);
-    }
-
     async function handleSaveUnitTransaksi(e) {
       e.preventDefault();
       const editId = document.getElementById('unit-trx-edit-id').value;
-      const origTanggal = document.getElementById('unit-trx-orig-tanggal').value;
-      const isEditing = Boolean(editId);
-
-      if (isEditing && !hasPermission('canEdit')) {
-        alert('Akses Ditolak: Anda tidak memiliki izin untuk mengedit transaksi unit usaha.');
-        return;
-      }
-      if (!isEditing && !hasPermission('canAdd')) {
-        alert('Akses Ditolak: Anda tidak memiliki izin untuk menambah transaksi unit usaha.');
-        return;
-      }
-
-      const payload = {
-        akun: document.getElementById('unit-trx-akun').value,
-        tipe: document.getElementById('unit-trx-tipe').value,
-        metode: normalizeMetode(document.getElementById('unit-trx-metode').value),
-        tanggal: isEditing ? normalizeDateForInput(origTanggal, '2026-11-20') : normalizeDateForInput(document.getElementById('unit-trx-tanggal').value, '2026-11-20'),
-        kategori: document.getElementById('unit-trx-kategori').value,
-        nominal: Number(document.getElementById('unit-trx-nominal').value),
-        keterangan: document.getElementById('unit-trx-keterangan').value,
-        bukti: formBuktiState.unit.dataUrl || '',
-        buktiNama: formBuktiState.unit.fileName || ''
-      };
-
       const pelaporName = currentUser ? currentUser.nama : 'System';
 
-      if (editId) {
-        const idx = unitTransaksiList.findIndex(x => x.id === editId);
-        if (idx !== -1) {
-          unitTransaksiList[idx] = { ...unitTransaksiList[idx], ...payload, id: editId, tanggal: payload.tanggal };
-        }
-        const kasIdx = transaksiList.findIndex(x => x.id === editId);
-        if (kasIdx !== -1) {
-          transaksiList[kasIdx] = { ...transaksiList[kasIdx], ...payload, id: editId, tanggal: payload.tanggal };
-        }
-      } else {
-        const newId = generateUniqueTransactionId('UTX');
-        const newTrx = {
-          id: newId,
-          ...payload,
-          pelapor: pelaporName
-        };
-        unitTransaksiList.push(newTrx);
-        transaksiList.push({ ...newTrx });
+      if (editId && !hasPermission('canEdit')) {
+        alert('Akses Ditolak: Tidak memiliki izin edit.');
+        return;
+      }
+      if (!editId && !hasPermission('canAdd')) {
+        alert('Akses Ditolak: Tidak memiliki izin tambah transaksi.');
+        return;
       }
 
-      unitTransaksiList = deduplicateById(unitTransaksiList);
-      transaksiList = deduplicateById(transaksiList);
+      const akunVal = document.getElementById('unit-trx-akun').value;
+      if (!akunVal || !isPosAllowedForCurrentUser(akunVal)) {
+        alert('Akses Ditolak: Anda tidak memiliki izin untuk memilih Pos Keuangan tersebut.');
+        return;
+      }
+
+      const tipeVal = document.getElementById('unit-trx-tipe').value;
+      const metodeVal = normalizeMetode(document.getElementById('unit-trx-metode').value);
+      const kategoriVal = document.getElementById('unit-trx-kategori').value;
+      const nominalVal = parseInt(document.getElementById('unit-trx-nominal').value, 10) || 0;
+      const ketVal = document.getElementById('unit-trx-keterangan').value;
+      const buktiVal = formBuktiState.unit.dataUrl || '';
+      const buktiNamaVal = formBuktiState.unit.fileName || '';
+
+      if (editId) {
+        const idx = unitTransaksiList.findIndex(item => String(item.id) === String(editId));
+        if (idx !== -1) {
+          const preservedDate = formatDate(unitTransaksiList[idx].tanggal) || document.getElementById('unit-trx-orig-tanggal').value || '2026-11-20';
+          unitTransaksiList[idx] = {
+            ...unitTransaksiList[idx],
+            akun: akunVal,
+            tipe: tipeVal,
+            metode: metodeVal,
+            tanggal: preservedDate,
+            kategori: kategoriVal,
+            nominal: nominalVal,
+            keterangan: ketVal,
+            bukti: buktiVal,
+            buktiNama: buktiNamaVal
+          };
+        }
+      } else {
+        const tanggalVal = document.getElementById('unit-trx-tanggal').value;
+        const newUnitTrx = {
+          id: generateUniqueTransactionId('UTX'),
+          tanggal: tanggalVal,
+          tipe: tipeVal,
+          akun: akunVal,
+          kategori: kategoriVal,
+          nominal: nominalVal,
+          keterangan: ketVal,
+          pelapor: pelaporName,
+          metode: metodeVal,
+          bukti: buktiVal,
+          buktiNama: buktiNamaVal
+        };
+        // HANYA ditambahkan ke unitTransaksiList (tidak menyentuh transaksiList / Buku Kas RW maupun iplTransaksiList)
+        unitTransaksiList.push(newUnitTrx);
+      }
+
       closeModal('modal-unit-transaksi');
       refreshAll();
-      await Promise.all([syncAllUnitTransaksiCloud(), syncAllTransaksiCloud()]);
+      await syncAllUnitTransaksiCloud();
     }
 
-    // --- CRUD TRANSAKSI MODULE IPL ---
+    async function deleteUnitTrx(id) {
+      if (!hasPermission('canDelete')) {
+        alert('Akses Ditolak: Anda tidak memiliki izin untuk menghapus transaksi.');
+        return;
+      }
+      const targetTrx = unitTransaksiList.find(t => String(t.id) === String(id));
+      if (!targetTrx) return;
+      if (!isPosAllowedForCurrentUser(targetTrx.akun)) {
+        alert(`Akses Ditolak: Anda tidak memiliki izin untuk menghapus transaksi pada Pos Keuangan "${targetTrx.akun}".`);
+        return;
+      }
+
+      if (confirm('Hapus transaksi ini dari Module Unit Usaha?')) {
+        unitTransaksiList = unitTransaksiList.filter(t => String(t.id) !== String(id));
+        refreshAll();
+        await syncAllUnitTransaksiCloud();
+      }
+    }
+
+    // --- CRUD TRANSAKSI MODULE IPL (TERISOLASI PENUH) ---
     function openAddIplModTrxModal() {
       if (!hasPermission('canAdd')) {
         alert('Akses Ditolak: Anda tidak memiliki izin untuk mencatat transaksi IPL.');
         return;
       }
-      syncPosKeuanganDropdowns();
+      const allowedIplPos = getAllowedPosForModule('ipl');
+      if (allowedIplPos.length === 0) {
+        alert('Akses Ditolak: Akun Anda belum memiliki izin untuk memilih Pos Keuangan pada Module IPL. Hubungi Admin RW.');
+        return;
+      }
+
       document.getElementById('ipl-trx-modal-title').textContent = 'Catat Laporan Keuangan IPL';
       document.getElementById('ipl-trx-edit-id').value = '';
       document.getElementById('ipl-trx-orig-tanggal').value = '';
-      const iplAkunEl = document.getElementById('ipl-trx-akun');
-      if (iplAkunEl && iplAkunEl.options.length > 0) iplAkunEl.selectedIndex = 0;
+      syncPosKeuanganDropdowns();
+      document.getElementById('ipl-trx-akun').value = allowedIplPos[0];
       document.getElementById('ipl-trx-tipe').value = 'MASUK';
       document.getElementById('ipl-trx-metode').value = 'Cash';
-      setModalDateLockState('ipl-trx-tanggal', 'ipl-trx-tanggal-lock-note', false, '2026-11-20');
       updateIplKategoriOptions();
+
+      const tglInput = document.getElementById('ipl-trx-tanggal');
+      tglInput.value = new Date().toISOString().slice(0, 10);
+      tglInput.disabled = false;
+      tglInput.readOnly = false;
+      document.getElementById('ipl-trx-tanggal-lock-note').classList.add('hidden');
+
       document.getElementById('ipl-trx-nominal').value = '';
       document.getElementById('ipl-trx-keterangan').value = '';
-      resetFormBukti('ipl', '', '');
+      resetFormBukti('ipl');
       openModal('modal-ipl-transaksi');
     }
 
-    function openEditIplModTrxModal(trxId) {
+    function openEditIplModTrxModal(id) {
       if (!hasPermission('canEdit')) {
         alert('Akses Ditolak: Anda tidak memiliki izin untuk mengedit transaksi IPL.');
         return;
       }
-      const t = iplTransaksiList.find(x => x.id === trxId);
+      const t = iplTransaksiList.find(item => String(item.id) === String(id));
       if (!t) return;
-      syncPosKeuanganDropdowns();
-      const lockedDate = normalizeDateForInput(t.tanggal, '2026-11-20');
-      document.getElementById('ipl-trx-modal-title').textContent = 'Edit Laporan Keuangan IPL';
+      if (!isPosAllowedForCurrentUser(t.akun)) {
+        alert(`Akses Ditolak: Anda tidak memiliki izin untuk mengedit transaksi pada Pos Keuangan "${t.akun}".`);
+        return;
+      }
+
+      document.getElementById('ipl-trx-modal-title').textContent = 'Edit Transaksi IPL';
       document.getElementById('ipl-trx-edit-id').value = t.id;
-      document.getElementById('ipl-trx-orig-tanggal').value = lockedDate;
-      document.getElementById('ipl-trx-akun').value = t.akun || 'IPL Warga';
-      document.getElementById('ipl-trx-tipe').value = t.tipe || 'MASUK';
+      syncPosKeuanganDropdowns();
+      const akunEl = document.getElementById('ipl-trx-akun');
+      if (![...akunEl.options].some(opt => opt.value === t.akun)) {
+        akunEl.insertAdjacentHTML('afterbegin', `<option value="${t.akun}">${t.akun}</option>`);
+      }
+      akunEl.value = t.akun;
+      document.getElementById('ipl-trx-tipe').value = t.tipe;
       document.getElementById('ipl-trx-metode').value = normalizeMetode(t.metode);
-      setModalDateLockState('ipl-trx-tanggal', 'ipl-trx-tanggal-lock-note', true, lockedDate);
       updateIplKategoriOptions(t.kategori);
+
+      const lockedDate = normalizeDateForInput(t.tanggal, '2026-11-20');
+      document.getElementById('ipl-trx-orig-tanggal').value = lockedDate;
+      const tglInput = document.getElementById('ipl-trx-tanggal');
+      tglInput.value = lockedDate;
+      tglInput.disabled = true;
+      tglInput.readOnly = true;
+      document.getElementById('ipl-trx-tanggal-lock-note').classList.remove('hidden');
+
       document.getElementById('ipl-trx-nominal').value = t.nominal;
       document.getElementById('ipl-trx-keterangan').value = t.keterangan;
       resetFormBukti('ipl', t.bukti || '', t.buktiNama || '');
       openModal('modal-ipl-transaksi');
     }
 
-    async function deleteIplModTrx(trxId) {
+    async function handleSaveIplTransaksi(e) {
+      e.preventDefault();
+      const editId = document.getElementById('ipl-trx-edit-id').value;
+      const pelaporName = currentUser ? currentUser.nama : 'System';
+
+      if (editId && !hasPermission('canEdit')) {
+        alert('Akses Ditolak: Tidak memiliki izin edit.');
+        return;
+      }
+      if (!editId && !hasPermission('canAdd')) {
+        alert('Akses Ditolak: Tidak memiliki izin tambah transaksi.');
+        return;
+      }
+
+      const akunVal = document.getElementById('ipl-trx-akun').value;
+      if (!akunVal || !isPosAllowedForCurrentUser(akunVal)) {
+        alert('Akses Ditolak: Anda tidak memiliki izin untuk memilih Pos Keuangan tersebut.');
+        return;
+      }
+
+      const tipeVal = document.getElementById('ipl-trx-tipe').value;
+      const metodeVal = normalizeMetode(document.getElementById('ipl-trx-metode').value);
+      const kategoriVal = document.getElementById('ipl-trx-kategori').value;
+      const nominalVal = parseInt(document.getElementById('ipl-trx-nominal').value, 10) || 0;
+      const ketVal = document.getElementById('ipl-trx-keterangan').value;
+      const buktiVal = formBuktiState.ipl.dataUrl || '';
+      const buktiNamaVal = formBuktiState.ipl.fileName || '';
+
+      if (editId) {
+        const idx = iplTransaksiList.findIndex(item => String(item.id) === String(editId));
+        if (idx !== -1) {
+          const preservedDate = formatDate(iplTransaksiList[idx].tanggal) || document.getElementById('ipl-trx-orig-tanggal').value || '2026-11-20';
+          iplTransaksiList[idx] = {
+            ...iplTransaksiList[idx],
+            akun: akunVal,
+            tipe: tipeVal,
+            metode: metodeVal,
+            tanggal: preservedDate,
+            kategori: kategoriVal,
+            nominal: nominalVal,
+            keterangan: ketVal,
+            bukti: buktiVal,
+            buktiNama: buktiNamaVal
+          };
+        }
+      } else {
+        const tanggalVal = document.getElementById('ipl-trx-tanggal').value;
+        const newIplTrx = {
+          id: generateUniqueTransactionId('IPL'),
+          tanggal: tanggalVal,
+          tipe: tipeVal,
+          akun: akunVal,
+          kategori: kategoriVal,
+          nominal: nominalVal,
+          keterangan: ketVal,
+          pelapor: pelaporName,
+          metode: metodeVal,
+          bukti: buktiVal,
+          buktiNama: buktiNamaVal
+        };
+        // HANYA ditambahkan ke iplTransaksiList (tidak menyentuh transaksiList / Buku Kas RW maupun unitTransaksiList)
+        iplTransaksiList.push(newIplTrx);
+      }
+
+      closeModal('modal-ipl-transaksi');
+      refreshAll();
+      await syncAllIplTransaksiCloud();
+    }
+
+    async function deleteIplModTrx(id) {
       if (!hasPermission('canDelete')) {
         alert('Akses Ditolak: Anda tidak memiliki izin untuk menghapus transaksi IPL.');
         return;
       }
-      if (!confirm('Hapus transaksi IPL ini?')) return;
-      iplTransaksiList = deduplicateById(iplTransaksiList.filter(t => t.id !== trxId));
-      transaksiList = deduplicateById(transaksiList.filter(t => t.id !== trxId));
-      refreshAll();
-      await Promise.all([syncAllIplTransaksiCloud(), syncAllTransaksiCloud()]);
-    }
-
-    async function handleSaveIplTransaksi(e) {
-      e.preventDefault();
-      const editId = document.getElementById('ipl-trx-edit-id').value;
-      const origTanggal = document.getElementById('ipl-trx-orig-tanggal').value;
-      const isEditing = Boolean(editId);
-
-      if (isEditing && !hasPermission('canEdit')) {
-        alert('Akses Ditolak: Anda tidak memiliki izin untuk mengedit transaksi IPL.');
-        return;
-      }
-      if (!isEditing && !hasPermission('canAdd')) {
-        alert('Akses Ditolak: Anda tidak memiliki izin untuk menambah transaksi IPL.');
+      const targetTrx = iplTransaksiList.find(t => String(t.id) === String(id));
+      if (!targetTrx) return;
+      if (!isPosAllowedForCurrentUser(targetTrx.akun)) {
+        alert(`Akses Ditolak: Anda tidak memiliki izin untuk menghapus transaksi pada Pos Keuangan "${targetTrx.akun}".`);
         return;
       }
 
-      const payload = {
-        akun: document.getElementById('ipl-trx-akun').value,
-        tipe: document.getElementById('ipl-trx-tipe').value,
-        metode: normalizeMetode(document.getElementById('ipl-trx-metode').value),
-        tanggal: isEditing ? normalizeDateForInput(origTanggal, '2026-11-20') : normalizeDateForInput(document.getElementById('ipl-trx-tanggal').value, '2026-11-20'),
-        kategori: document.getElementById('ipl-trx-kategori').value,
-        nominal: Number(document.getElementById('ipl-trx-nominal').value),
-        keterangan: document.getElementById('ipl-trx-keterangan').value,
-        bukti: formBuktiState.ipl.dataUrl || '',
-        buktiNama: formBuktiState.ipl.fileName || ''
-      };
-
-      const pelaporName = currentUser ? currentUser.nama : 'System';
-
-      if (editId) {
-        const idx = iplTransaksiList.findIndex(x => x.id === editId);
-        if (idx !== -1) {
-          iplTransaksiList[idx] = { ...iplTransaksiList[idx], ...payload, id: editId, tanggal: payload.tanggal };
-        }
-        const kasIdx = transaksiList.findIndex(x => x.id === editId);
-        if (kasIdx !== -1) {
-          transaksiList[kasIdx] = { ...transaksiList[kasIdx], ...payload, id: editId, tanggal: payload.tanggal };
-        }
-      } else {
-        const newId = generateUniqueTransactionId('IPL');
-        const newTrx = {
-          id: newId,
-          ...payload,
-          pelapor: pelaporName
-        };
-        iplTransaksiList.push(newTrx);
-        transaksiList.push({ ...newTrx });
+      if (confirm('Hapus transaksi ini dari Module IPL?')) {
+        iplTransaksiList = iplTransaksiList.filter(t => String(t.id) !== String(id));
+        refreshAll();
+        await syncAllIplTransaksiCloud();
       }
-
-      iplTransaksiList = deduplicateById(iplTransaksiList);
-      transaksiList = deduplicateById(transaksiList);
-      closeModal('modal-ipl-transaksi');
-      refreshAll();
-      await Promise.all([syncAllIplTransaksiCloud(), syncAllTransaksiCloud()]);
     }
 
-    // --- WARGA CRUD ---
+    // --- WARGA ---
     function renderWarga() {
-      const rtFilter = document.getElementById('filter-rt').value;
       const keyword = document.getElementById('search-warga').value.toLowerCase();
+      const rtFilter = document.getElementById('filter-rt').value;
+      const filtered = wargaList.filter(w => {
+        const matchKey = w.nama.toLowerCase().includes(keyword) || w.blok.toLowerCase().includes(keyword) || (w.nik && w.nik.includes(keyword));
+        const matchRt = rtFilter === 'ALL' || w.rt === rtFilter;
+        return matchKey && matchRt;
+      });
+
       const canEdit = hasPermission('canEdit');
       const canDelete = hasPermission('canDelete');
 
-      const filtered = wargaList.filter(w => {
-        const matchRt = rtFilter === 'ALL' || w.rt === rtFilter;
-        const matchKey = !keyword || (w.nama && w.nama.toLowerCase().includes(keyword)) || (w.nik && w.nik.toLowerCase().includes(keyword)) || (w.blok && w.blok.toLowerCase().includes(keyword));
-        return matchRt && matchKey;
-      });
-
       document.getElementById('table-warga-body').innerHTML = filtered.map(w => `
         <tr class="hover:bg-slate-50 transition">
-          <td class="py-3 px-4 font-mono text-xs">${w.nik || w.id}</td>
-          <td class="py-3 px-4 font-medium">${w.nama}</td>
+          <td class="py-3 px-4 font-mono text-xs text-slate-600 font-semibold">${w.nik || w.id}</td>
+          <td class="py-3 px-4 font-semibold text-slate-900">${w.nama}</td>
           <td class="py-3 px-4">${w.blok}</td>
-          <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs rounded bg-slate-100">${w.rt}</span></td>
-          <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs rounded-full ${w.status==='TETAP'?'bg-emerald-50 text-emerald-700':'bg-amber-50 text-amber-700'}">${w.status}</span></td>
+          <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs bg-slate-100 rounded">${w.rt}</span></td>
+          <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs rounded-full font-medium ${w.status === 'TETAP' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}">${w.status}</span></td>
           <td class="py-3 px-4 text-right no-print space-x-1">
-            <button onclick="showQrCard('${w.id}')" class="px-2.5 py-1 text-xs bg-emerald-50 text-emerald-700 rounded-lg font-medium">Kartu QR</button>
-            ${canEdit ? `<button onclick="openEditWargaModal('${w.id}')" class="px-2.5 py-1 text-xs bg-slate-100 text-slate-700 rounded-lg font-medium">Edit</button>` : ''}
-            ${canDelete ? `<button onclick="deleteWarga('${w.id}')" class="px-2.5 py-1 text-xs bg-rose-50 text-rose-700 rounded-lg font-medium">Hapus</button>` : ''}
+            ${canEdit ? `<button onclick="openEditWargaModal('${w.id}')" class="px-2.5 py-1 text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-medium">Edit</button>` : ''}
+            ${canDelete ? `<button onclick="deleteWarga('${w.id}')" class="px-2.5 py-1 text-xs bg-rose-50 hover:bg-rose-100 text-rose-700 rounded-lg font-medium">Hapus</button>` : ''}
+            <button onclick="showQrModal('${w.id}')" class="inline-flex items-center gap-1 px-2.5 py-1 bg-emerald-50 text-emerald-700 rounded-lg text-xs font-medium"><i data-lucide="qr-code" class="w-3.5 h-3.5"></i> QR</button>
           </td>
         </tr>
       `).join('');
+      lucide.createIcons();
     }
 
     function openAddWargaModal() {
-      if (!hasPermission('canAdd')) { alert('Akses Ditolak: Anda tidak memiliki izin untuk menambah warga.'); return; }
+      if (!hasPermission('canAdd')) {
+        alert('Akses Ditolak: Anda tidak memiliki izin untuk menambah data warga.');
+        return;
+      }
       document.getElementById('warga-modal-title').textContent = 'Tambah Warga';
       document.getElementById('warga-edit-original-id').value = '';
       document.getElementById('warga-nama').value = '';
@@ -4558,11 +4810,14 @@
       openModal('modal-warga');
     }
 
-    function openEditWargaModal(wargaId) {
-      if (!hasPermission('canEdit')) { alert('Akses Ditolak: Anda tidak memiliki izin untuk mengedit warga.'); return; }
-      const w = wargaList.find(x => x.id === wargaId);
+    function openEditWargaModal(id) {
+      if (!hasPermission('canEdit')) {
+        alert('Akses Ditolak: Anda tidak memiliki izin untuk mengedit data warga.');
+        return;
+      }
+      const w = wargaList.find(item => String(item.id) === String(id));
       if (!w) return;
-      document.getElementById('warga-modal-title').textContent = 'Edit Warga';
+      document.getElementById('warga-modal-title').textContent = 'Edit Data Warga';
       document.getElementById('warga-edit-original-id').value = w.id;
       document.getElementById('warga-nama').value = w.nama;
       document.getElementById('warga-nik').value = w.nik || w.id;
@@ -4572,84 +4827,130 @@
       openModal('modal-warga');
     }
 
-    async function deleteWarga(wargaId) {
-      if (!hasPermission('canDelete')) { alert('Akses Ditolak: Anda tidak memiliki izin untuk menghapus warga.'); return; }
-      if (!confirm('Hapus data warga ini secara permanen?')) return;
-      wargaList = wargaList.filter(w => w.id !== wargaId);
-      renderWarga();
-      renderIuran();
-      renderDashboard();
-      renderIplModule();
-      await saveDataToCloud();
-    }
-
     async function handleSaveWarga(e) {
       e.preventDefault();
       const origId = document.getElementById('warga-edit-original-id').value;
-      const isEditing = Boolean(origId);
-      if (isEditing && !hasPermission('canEdit')) { alert('Akses Ditolak: Anda tidak memiliki izin untuk mengedit warga.'); return; }
-      if (!isEditing && !hasPermission('canAdd')) { alert('Akses Ditolak: Anda tidak memiliki izin untuk menambah warga.'); return; }
-
-      const newNik = document.getElementById('warga-nik').value.trim();
-      const payload = {
-        id: newNik,
-        nik: newNik,
-        nama: document.getElementById('warga-nama').value.trim(),
-        blok: document.getElementById('warga-blok').value.trim(),
-        rt: document.getElementById('warga-rt').value,
-        status: document.getElementById('warga-status').value
-      };
+      const nama = document.getElementById('warga-nama').value.trim();
+      const nik = document.getElementById('warga-nik').value.trim();
+      const blok = document.getElementById('warga-blok').value.trim();
+      const rt = document.getElementById('warga-rt').value;
+      const status = document.getElementById('warga-status').value;
 
       if (origId) {
-        const idx = wargaList.findIndex(x => x.id === origId);
-        if (idx !== -1) {
-          wargaList[idx] = { ...wargaList[idx], ...payload, iuran: wargaList[idx].iuran || {} };
+        if (!hasPermission('canEdit')) { alert('Akses Ditolak'); return; }
+        const w = wargaList.find(item => String(item.id) === String(origId));
+        if (w) {
+          w.nama = nama;
+          w.nik = nik;
+          w.id = nik;
+          w.blok = blok;
+          w.rt = rt;
+          w.status = status;
         }
       } else {
-        wargaList.push({ ...payload, iuran: {} });
+        if (!hasPermission('canAdd')) { alert('Akses Ditolak'); return; }
+        if (wargaList.some(w => String(w.nik) === String(nik))) {
+          alert(`NIK / ID "${nik}" sudah terdaftar pada data warga.`);
+          return;
+        }
+        let iuranMap = {};
+        ALL_MONTH_KEYS.forEach(m => { iuranMap[m] = false; });
+        wargaList.push({ id: nik, nik: nik, nama: nama, blok: blok, rt: rt, status: status, iuran: iuranMap });
       }
       closeModal('modal-warga');
-      renderWarga();
-      renderIuran();
-      renderDashboard();
-      renderIplModule();
+      refreshAll();
       await saveDataToCloud();
     }
 
-    // --- MANAJEMEN USER ---
+    async function deleteWarga(id) {
+      if (!hasPermission('canDelete')) {
+        alert('Akses Ditolak: Anda tidak memiliki izin untuk menghapus data warga.');
+        return;
+      }
+      if (confirm('Apakah Anda yakin ingin menghapus data warga ini?')) {
+        wargaList = wargaList.filter(w => String(w.id) !== String(id));
+        refreshAll();
+        await saveDataToCloud();
+      }
+    }
+
+    function showQrModal(id) {
+      const w = wargaList.find(item => String(item.id) === String(id));
+      if (!w) return;
+      document.getElementById('qr-nama').textContent = w.nama;
+      document.getElementById('qr-nik').textContent = w.nik || w.id;
+      document.getElementById('qr-blok').textContent = `${w.rt} • Blok ${w.blok}`;
+      document.getElementById('qr-svg-container').innerHTML = `<svg width="64" height="64" viewBox="0 0 25 25" fill="#064e3b"><rect width="7" height="7" x="1" y="1"/><rect width="7" height="7" x="17" y="1"/><rect width="7" height="7" x="1" y="17"/><rect width="5" height="5" x="10" y="10"/></svg>`;
+      openModal('modal-qr');
+    }
+
+    // --- USER MANAGEMENT & PENGATURAN POS KEUANGAN PER USER ---
+    function renderUserPosCheckboxes(selectedPosList = []) {
+      const container = document.getElementById('user-pos-checkboxes-container');
+      if (!container) return;
+      const selectedSet = new Set(Array.isArray(selectedPosList) ? selectedPosList : []);
+      container.innerHTML = posKeuanganList.map((pos, idx) => `
+        <label class="flex items-center gap-2 bg-white px-2.5 py-1.5 rounded-lg border border-slate-200/80 hover:border-emerald-400 cursor-pointer transition">
+          <input type="checkbox" class="chk-user-pos rounded text-emerald-600 focus:ring-emerald-500" id="chk-user-pos-${idx}" value="${pos}" ${selectedSet.has(pos) ? 'checked' : ''}>
+          <span class="truncate text-slate-700 font-medium" title="${pos}">${pos}</span>
+        </label>
+      `).join('');
+    }
+
+    function toggleAllUserPosCheckboxes(checkedState) {
+      document.querySelectorAll('.chk-user-pos').forEach(cb => {
+        cb.checked = checkedState;
+      });
+    }
+
     function renderUsers() {
       const menuLabels = {
-        'dashboard': 'Dashboard',
-        'iuran': 'Matriks IPL',
-        'kas': 'Buku Kas RW',
-        'unit-dashboard': 'Module Unit Usaha',
-        'ipl': 'Module IPL',
-        'warga': 'Data Warga',
-        'users': 'Manajemen User'
+        dashboard: 'Dashboard Kas RW', iuran: 'Matriks IPL', kas: 'Buku Kas RW', 'unit-dashboard': 'Unit Usaha', ipl: 'Module IPL', warga: 'Warga', users: 'User'
       };
-
       document.getElementById('table-users-body').innerHTML = userList.map(u => {
-        let menuBadges = (u.menus || []).map(m => `<span class="px-1.5 py-0.5 text-[10px] rounded bg-slate-100 text-slate-700 font-medium">${menuLabels[m] || m}</span>`).join(' ');
-        let featBadges = [];
-        if (u.permissions && u.permissions.canEdit) featBadges.push(`<span class="px-1.5 py-0.5 text-[10px] rounded bg-amber-50 text-amber-700 border border-amber-200 font-medium">Edit</span>`);
-        if (u.permissions && u.permissions.canDelete) featBadges.push(`<span class="px-1.5 py-0.5 text-[10px] rounded bg-rose-50 text-rose-700 border border-rose-200 font-medium">Hapus</span>`);
-        if (u.permissions && u.permissions.canDownload) featBadges.push(`<span class="px-1.5 py-0.5 text-[10px] rounded bg-blue-50 text-blue-700 border border-blue-200 font-medium">Download/Cetak</span>`);
-        if (u.permissions && u.permissions.canAdd) featBadges.push(`<span class="px-1.5 py-0.5 text-[10px] rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-medium">Catat/Tambah</span>`);
-        if (u.permissions && u.permissions.canRekapPdf) featBadges.push(`<span class="px-1.5 py-0.5 text-[10px] rounded bg-purple-50 text-purple-700 border border-purple-200 font-medium">Rekap PDF</span>`);
-
         const isGuestRole = u.role === 'Tamu Publik (Guest)' || u.id === 'USR-04';
-        const isProtectedAdmin = u.id === 'USR-01';
+        const isAdminRole = u.role && u.role.toLowerCase().includes('admin');
+        const menusBadges = (u.menus || []).map(m => `<span class="px-1.5 py-0.5 text-[10px] rounded bg-slate-100 text-slate-600 font-medium">${menuLabels[m] || m}</span>`).join(' ');
+
+        let posBadgesHtml = '';
+        if (isAdminRole) {
+          posBadgesHtml = `<span class="px-2 py-0.5 text-[10px] rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold">Semua Pos Keuangan</span>`;
+        } else {
+          const allowedPosArr = Array.isArray(u.allowedPos) ? u.allowedPos : [];
+          if (allowedPosArr.length === 0) {
+            posBadgesHtml = `<span class="text-[10px] text-slate-400 italic">Tidak ada pos diizinkan</span>`;
+          } else if (allowedPosArr.length === posKeuanganList.length) {
+            posBadgesHtml = `<span class="px-2 py-0.5 text-[10px] rounded bg-blue-50 text-blue-700 border border-blue-200 font-semibold">Semua (${allowedPosArr.length} Pos)</span>`;
+          } else {
+            posBadgesHtml = allowedPosArr.map(p => `<span class="px-1.5 py-0.5 text-[10px] rounded bg-blue-50 text-blue-700 border border-blue-100 font-medium">${p}</span>`).join(' ');
+          }
+        }
+
+        const permsList = [];
+        if (u.permissions && u.permissions.canEdit) permsList.push('Edit');
+        if (u.permissions && u.permissions.canDelete) permsList.push('Hapus');
+        if (u.permissions && u.permissions.canDownload) permsList.push('Download');
+        if (u.permissions && u.permissions.canAdd) permsList.push('Catat');
+        if (u.permissions && u.permissions.canRekapPdf) permsList.push('Rekap PDF');
+
+        const permsBadges = permsList.length > 0 
+          ? permsList.map(p => `<span class="px-1.5 py-0.5 text-[10px] rounded bg-emerald-50 text-emerald-700 font-medium">${p}</span>`).join(' ')
+          : '<span class="text-[10px] text-slate-400 italic">View Only</span>';
 
         return `
-          <tr class="hover:bg-slate-50 transition">
-            <td class="py-3.5 px-4 font-medium text-slate-900">${u.nama}</td>
-            <td class="py-3.5 px-4 text-slate-600">${u.email}</td>
-            <td class="py-3.5 px-4"><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-50 text-emerald-700 font-semibold">${u.role}</span></td>
-            <td class="py-3.5 px-4 max-w-xs"><div class="flex flex-wrap gap-1">${menuBadges}</div></td>
-            <td class="py-3.5 px-4"><div class="flex flex-wrap gap-1">${featBadges.length > 0 ? featBadges.join(' ') : '<span class="text-xs text-slate-400">Hanya Lihat</span>'}</div></td>
-            <td class="py-3.5 px-4 text-right space-x-1 whitespace-nowrap">
+          <tr class="hover:bg-slate-50 transition ${isGuestRole ? 'bg-amber-50/40' : ''}">
+            <td class="py-3 px-4 font-semibold text-slate-900">
+              ${u.nama}
+              ${isGuestRole ? '<span class="ml-1.5 px-1.5 py-0.5 text-[10px] bg-amber-100 text-amber-800 rounded font-medium">Akses Publik</span>' : ''}
+            </td>
+            <td class="py-3 px-4 text-xs text-slate-500 font-mono">${u.email}</td>
+            <td class="py-3 px-4"><span class="px-2.5 py-1 text-xs rounded-full bg-emerald-50 text-emerald-700 font-semibold">${u.role}</span></td>
+            <td class="py-3 px-4 max-w-[200px]"><div class="flex flex-wrap gap-1">${menusBadges}</div></td>
+            <td class="py-3 px-4 max-w-[220px]"><div class="flex flex-wrap gap-1">${posBadgesHtml}</div></td>
+            <td class="py-3 px-4 max-w-[180px]"><div class="flex flex-wrap gap-1">${permsBadges}</div></td>
+            <td class="py-3 px-4 text-right space-x-1 whitespace-nowrap">
               <button onclick="openEditUserModal('${u.id}')" class="px-2.5 py-1 text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-medium">Edit</button>
-              ${(!isProtectedAdmin && !isGuestRole) ? `<button onclick="deleteUser('${u.id}')" class="px-2.5 py-1 text-xs bg-rose-50 hover:bg-rose-100 text-rose-700 rounded-lg font-medium">Hapus</button>` : ''}
+              ${(u.id !== 'USR-01' && !isGuestRole) ? `<button onclick="deleteUser('${u.id}')" class="px-2.5 py-1 text-xs bg-rose-50 hover:bg-rose-100 text-rose-700 rounded-lg font-medium">Hapus</button>` : ''}
             </td>
           </tr>
         `;
@@ -4664,81 +4965,70 @@
       document.getElementById('usr-pwd').value = '';
       document.getElementById('usr-role').value = '';
 
-      ['dashboard', 'iuran', 'kas', 'unit-dashboard', 'ipl', 'warga', 'users'].forEach(k => {
-        let el = document.getElementById(`chk-menu-${k}`);
-        if (el) el.checked = (k === 'dashboard');
+      ['dashboard', 'iuran', 'kas', 'unit-dashboard', 'ipl', 'warga', 'users'].forEach(m => {
+        document.getElementById(`chk-menu-${m}`).checked = (m === 'dashboard');
       });
-      document.getElementById('chk-feat-edit').checked = false;
-      document.getElementById('chk-feat-delete').checked = false;
-      document.getElementById('chk-feat-download').checked = false;
-      document.getElementById('chk-feat-add').checked = false;
-      document.getElementById('chk-feat-rekap-pdf').checked = false;
 
+      renderUserPosCheckboxes([...posKeuanganList]);
+
+      ['edit', 'delete', 'download', 'add', 'rekap-pdf'].forEach(f => {
+        document.getElementById(`chk-feat-${f}`).checked = false;
+      });
       openModal('modal-user-form');
     }
 
-    function openEditUserModal(userId) {
-      const u = userList.find(x => x.id === userId);
+    function openEditUserModal(id) {
+      const u = userList.find(item => item.id === id);
       if (!u) return;
-      document.getElementById('user-modal-title').textContent = 'Edit Akun & Hak Akses User';
+      document.getElementById('user-modal-title').textContent = 'Edit Akun & Hak Akses';
       document.getElementById('usr-edit-id').value = u.id;
       document.getElementById('usr-nama').value = u.nama;
       document.getElementById('usr-email').value = u.email;
       document.getElementById('usr-pwd').value = u.password;
+
       const roleSelect = document.getElementById('usr-role');
-      const hasOption = Array.from(roleSelect.options).some(opt => opt.value === u.role);
-      if (!hasOption && u.role) {
-        const customOpt = document.createElement('option');
-        customOpt.value = u.role;
-        customOpt.textContent = u.role;
-        roleSelect.appendChild(customOpt);
+      const roleExists = Array.from(roleSelect.options).some(opt => opt.value === u.role);
+      if (!roleExists && u.role) {
+        const tempOpt = document.createElement('option');
+        tempOpt.value = u.role;
+        tempOpt.textContent = u.role;
+        roleSelect.appendChild(tempOpt);
       }
       roleSelect.value = u.role || '';
 
-      const menus = u.menus || [];
-      ['dashboard', 'iuran', 'kas', 'unit-dashboard', 'ipl', 'warga', 'users'].forEach(k => {
-        let el = document.getElementById(`chk-menu-${k}`);
-        if (el) el.checked = menus.includes(k);
+      ['dashboard', 'iuran', 'kas', 'unit-dashboard', 'ipl', 'warga', 'users'].forEach(m => {
+        document.getElementById(`chk-menu-${m}`).checked = u.menus && u.menus.includes(m);
       });
 
-      const perms = u.permissions || {};
-      document.getElementById('chk-feat-edit').checked = Boolean(perms.canEdit);
-      document.getElementById('chk-feat-delete').checked = Boolean(perms.canDelete);
-      document.getElementById('chk-feat-download').checked = Boolean(perms.canDownload);
-      document.getElementById('chk-feat-add').checked = Boolean(perms.canAdd);
-      document.getElementById('chk-feat-rekap-pdf').checked = Boolean(perms.canRekapPdf);
+      const userPos = Array.isArray(u.allowedPos) ? u.allowedPos : [...posKeuanganList];
+      renderUserPosCheckboxes(userPos);
+
+      document.getElementById('chk-feat-edit').checked = u.permissions && u.permissions.canEdit;
+      document.getElementById('chk-feat-delete').checked = u.permissions && u.permissions.canDelete;
+      document.getElementById('chk-feat-download').checked = u.permissions && u.permissions.canDownload;
+      document.getElementById('chk-feat-add').checked = u.permissions && u.permissions.canAdd;
+      document.getElementById('chk-feat-rekap-pdf').checked = u.permissions && u.permissions.canRekapPdf;
 
       openModal('modal-user-form');
-    }
-
-    async function deleteUser(userId) {
-      if (userId === 'USR-01' || userId === 'USR-04') {
-        alert('Akun utama / Tamu Publik tidak dapat dihapus.');
-        return;
-      }
-      if (!confirm('Hapus akun user ini?')) return;
-      userList = userList.filter(u => u.id !== userId);
-      renderUsers();
-      initLoginSelect();
-      await saveUsersToCloud();
     }
 
     async function handleSaveUser(e) {
       e.preventDefault();
       const editId = document.getElementById('usr-edit-id').value;
-      const selectedRole = document.getElementById('usr-role').value;
-      if (!selectedRole) {
+      const nama = document.getElementById('usr-nama').value;
+      const email = document.getElementById('usr-email').value;
+      const pwd = document.getElementById('usr-pwd').value;
+      const role = document.getElementById('usr-role').value;
+
+      if (!role) {
         alert('Silakan pilih Nama Peran (Role) terlebih dahulu.');
         return;
       }
 
-      const selectedMenus = [];
-      ['dashboard', 'iuran', 'kas', 'unit-dashboard', 'ipl', 'warga', 'users'].forEach(k => {
-        let el = document.getElementById(`chk-menu-${k}`);
-        if (el && el.checked) selectedMenus.push(k);
-      });
+      const menus = ['dashboard', 'iuran', 'kas', 'unit-dashboard', 'ipl', 'warga', 'users'].filter(m => document.getElementById(`chk-menu-${m}`).checked);
+      const allowedPos = Array.from(document.querySelectorAll('.chk-user-pos:checked')).map(cb => cb.value);
 
-      const perms = {
+      const permissions = {
         canEdit: document.getElementById('chk-feat-edit').checked,
         canDelete: document.getElementById('chk-feat-delete').checked,
         canDownload: document.getElementById('chk-feat-download').checked,
@@ -4746,47 +5036,48 @@
         canRekapPdf: document.getElementById('chk-feat-rekap-pdf').checked
       };
 
-      const payload = {
-        nama: document.getElementById('usr-nama').value.trim(),
-        email: document.getElementById('usr-email').value.trim(),
-        password: document.getElementById('usr-pwd').value.trim(),
-        role: selectedRole,
-        menus: selectedMenus,
-        permissions: perms
-      };
-
       if (editId) {
-        const idx = userList.findIndex(u => u.id === editId);
-        if (idx !== -1) {
-          userList[idx] = { ...userList[idx], ...payload };
-          if (currentUser && currentUser.id === editId) {
-            currentUser = userList[idx];
-            applyRolePermissions();
-          }
+        const u = userList.find(item => item.id === editId);
+        if (u) {
+          u.nama = nama;
+          u.email = email;
+          u.password = pwd;
+          u.role = role;
+          u.menus = menus;
+          u.allowedPos = allowedPos;
+          u.permissions = permissions;
+        }
+        if (currentUser && currentUser.id === editId) {
+          currentUser = userList.find(item => item.id === editId);
+          applyRolePermissions();
+        } else if (!currentUser && (role === 'Tamu Publik (Guest)' || editId === 'USR-04')) {
+          applyRolePermissions();
         }
       } else {
         userList.push({
-          id: 'USR-' + String(userList.length + 1).padStart(2, '0'),
-          ...payload
+          id: 'USR-0' + (userList.length + 1),
+          nama, email, password: pwd, role, menus, allowedPos, permissions
         });
       }
 
-      ensureGuestUserInList();
       closeModal('modal-user-form');
-      renderUsers();
       initLoginSelect();
+      syncPosKeuanganDropdowns();
+      refreshAll();
       await saveUsersToCloud();
     }
 
-    function showQrCard(wargaId) {
-      const w = wargaList.find(x => x.id === wargaId);
-      if (!w) return;
-      document.getElementById('qr-nama').textContent = w.nama;
-      document.getElementById('qr-nik').textContent = w.nik || w.id;
-      document.getElementById('qr-blok').textContent = `${w.blok} • ${w.rt}`;
-      const qrData = encodeURIComponent(`RW025|${w.nik||w.id}|${w.nama}|${w.blok}|${w.rt}`);
-      document.getElementById('qr-svg-container').innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=${qrData}" width="110" height="110" alt="QR" />`;
-      openModal('modal-qr');
+    async function deleteUser(id) {
+      if (id === 'USR-01' || id === 'USR-04') {
+        alert('Akun sistem bawaan ini tidak dapat dihapus.');
+        return;
+      }
+      if (confirm('Apakah Anda yakin ingin menghapus akun user ini?')) {
+        userList = userList.filter(u => u.id !== id);
+        initLoginSelect();
+        refreshAll();
+        await saveUsersToCloud();
+      }
     }
 
     function refreshAll() {
@@ -4794,24 +5085,18 @@
       renderDashboard();
       renderIuran();
       renderKas();
-      renderWarga();
       renderUnitDashboard();
       renderIplModule();
+      renderWarga();
       renderUsers();
-      lucide.createIcons();
     }
 
     window.addEventListener('DOMContentLoaded', () => {
       loadMasterFinanceOptions();
       ensureGuestUserInList();
-      syncPosKeuanganDropdowns();
-      renderMasterFinanceSettings();
-      updateKategoriOptions();
-      updateUnitKategoriOptions();
-      updateIplKategoriOptions();
       initLoginSelect();
       applyRolePermissions();
-      refreshAll();
+      renderMasterFinanceSettings();
       loadDataFromCloud();
     });
   </script>
