@@ -1248,6 +1248,116 @@
             <div id="rt-ipl-targets-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-3.5"></div>
           </div>
 
+          <!-- PENGATURAN TAMPILAN DEFAULT PERIODE GRAFIK, DONUT CHART, MATRIKS IPL & PROGRES RT -->
+          <div class="bg-white p-6 rounded-2xl border border-blue-200/90 shadow-sm space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+              <div class="flex items-start gap-3">
+                <div class="p-2.5 bg-blue-100 text-blue-700 rounded-xl shrink-0">
+                  <i data-lucide="calendar-cog" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="text-base font-bold text-slate-900">Pengaturan Tampilan Default Periode Modul & Grafik</h3>
+                    <span id="default-period-status-pill" class="px-2.5 py-0.5 text-[11px] font-semibold rounded-full bg-blue-50 text-blue-700 border border-blue-200">Tersinkronisasi</span>
+                  </div>
+                  <p class="text-xs text-slate-500 mt-0.5">
+                    Atur periode awal tampilan default untuk <strong>Grafik Batang (Tren Arus Kas)</strong>, <strong>Donut Chart (Komposisi Pemasukan & Pengeluaran)</strong>, <strong>Periode Matriks IPL</strong>, dan <strong>Progres Iuran per RT</strong> di seluruh modul terkait (Dashboard Kas RW, Matriks IPL, Module Unit Usaha, dan Module IPL).
+                  </p>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button type="button" onclick="resetDefaultPeriodSettings()" class="inline-flex items-center gap-1.5 px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition">
+                  <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Default
+                </button>
+                <button type="button" onclick="saveDefaultPeriodSettings()" class="inline-flex items-center gap-1.5 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-xl shadow-sm transition">
+                  <i data-lucide="save" class="w-3.5 h-3.5"></i> Simpan & Terapkan ke Semua Modul
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+              <!-- 1. Default Grafik Batang -->
+              <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/80 space-y-2.5">
+                <div class="flex items-center gap-2 font-bold text-slate-800">
+                  <i data-lucide="bar-chart-3" class="w-4 h-4 text-emerald-600"></i>
+                  <span>1. Grafik Batang (Tren Arus Kas)</span>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Mode Tampilan</label>
+                  <select id="cfg-def-bar-mode" onchange="onDefaultBarModeConfigChange()" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg font-medium">
+                    <option value="monthly">Bulanan</option>
+                    <option value="yearly">Tahunan</option>
+                    <option value="daily">Harian</option>
+                  </select>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Dari</label>
+                    <input type="month" id="cfg-def-bar-start" value="2026-06" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg font-medium" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Sampai</label>
+                    <input type="month" id="cfg-def-bar-end" value="2026-11" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg font-medium" />
+                  </div>
+                </div>
+                <p class="text-[10px] text-slate-400">Berlaku di: Dashboard Kas RW, Module Unit Usaha & Module IPL.</p>
+              </div>
+
+              <!-- 2. Default Donut Chart -->
+              <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/80 space-y-2.5">
+                <div class="flex items-center gap-2 font-bold text-slate-800">
+                  <i data-lucide="pie-chart" class="w-4 h-4 text-blue-600"></i>
+                  <span>2. Donut Chart (Komposisi)</span>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Periode Bulan Default</label>
+                  <input type="month" id="cfg-def-donut-month" value="2026-11" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg font-medium" />
+                </div>
+                <p class="text-[10px] text-slate-400 pt-1">Berlaku untuk Donut Chart Pemasukan & Pengeluaran di Dashboard Kas RW, Module Unit Usaha, dan Module IPL.</p>
+              </div>
+
+              <!-- 3. Default Periode Matriks IPL -->
+              <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/80 space-y-2.5">
+                <div class="flex items-center gap-2 font-bold text-slate-800">
+                  <i data-lucide="calendar-check" class="w-4 h-4 text-indigo-600"></i>
+                  <span>3. Periode Matriks IPL</span>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Mode Matriks</label>
+                  <select id="cfg-def-matrix-mode" onchange="onDefaultMatrixModeConfigChange()" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg font-medium">
+                    <option value="monthly">Mode Bulanan</option>
+                    <option value="yearly">Mode Tahunan</option>
+                    <option value="daily">Mode Tanggal</option>
+                  </select>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Dari</label>
+                    <input type="month" id="cfg-def-matrix-start" value="2026-06" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg font-medium" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Sampai</label>
+                    <input type="month" id="cfg-def-matrix-end" value="2026-11" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg font-medium" />
+                  </div>
+                </div>
+                <p class="text-[10px] text-slate-400">Berlaku di: Halaman Matriks Setoran IPL per RT.</p>
+              </div>
+
+              <!-- 4. Default Progres Iuran per RT -->
+              <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/80 space-y-2.5">
+                <div class="flex items-center gap-2 font-bold text-slate-800">
+                  <i data-lucide="list-checks" class="w-4 h-4 text-amber-600"></i>
+                  <span>4. Progres Iuran per RT</span>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Periode Bulan Default</label>
+                  <input type="month" id="cfg-def-rt-progress-month" value="2026-11" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg font-medium" />
+                </div>
+                <p class="text-[10px] text-slate-400 pt-1">Berlaku untuk widget Progres Iuran per RT di Dashboard Kas RW & Module IPL.</p>
+              </div>
+            </div>
+          </div>
+
           <!-- PENGATURAN PENGUNCIAN TANGGAL PENCATATAN TRANSAKSI KEUANGAN -->
           <div class="bg-white p-6 rounded-2xl border border-amber-200/90 shadow-sm space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
@@ -1463,6 +1573,39 @@
           <input type="file" id="trx-bukti-file" accept="image/*,.pdf" onchange="handleBuktiFileChange(event, 'trx')" class="block w-full text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100" />
           <div id="trx-bukti-status" class="text-[11px] text-slate-500">Belum ada bukti dipilih.</div>
         </div>
+        <div class="bg-indigo-50/60 p-3.5 rounded-xl border border-indigo-200/80 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-bold text-slate-800 uppercase tracking-wider">Preferensi Default Periode User (Opsional)</p>
+            <span class="text-[10px] text-indigo-700 font-medium">Override Global saat User Login</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Grafik Batang (Dari - Sampai)</label>
+              <div class="flex items-center gap-1">
+                <input type="month" id="usr-def-bar-start" class="w-full px-2 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px]" />
+                <span class="text-slate-400">-</span>
+                <input type="month" id="usr-def-bar-end" class="w-full px-2 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px]" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Donut Chart (Bulan)</label>
+              <input type="month" id="usr-def-donut-month" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px]" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Matriks IPL (Dari - Sampai)</label>
+              <div class="flex items-center gap-1">
+                <input type="month" id="usr-def-matrix-start" class="w-full px-2 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px]" />
+                <span class="text-slate-400">-</span>
+                <input type="month" id="usr-def-matrix-end" class="w-full px-2 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px]" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Progres Iuran per RT (Bulan)</label>
+              <input type="month" id="usr-def-rt-month" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px]" />
+            </div>
+          </div>
+        </div>
+
         <div class="pt-2 flex justify-end gap-2">
           <button type="button" onclick="closeModal('modal-transaksi')" class="px-4 py-2 text-slate-600">Batal</button>
           <button type="submit" id="btn-submit-trx" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white rounded-xl transition">Simpan</button>
@@ -1529,6 +1672,39 @@
           <input type="file" id="unit-trx-bukti-file" accept="image/*,.pdf" onchange="handleBuktiFileChange(event, 'unit')" class="block w-full text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100" />
           <div id="unit-trx-bukti-status" class="text-[11px] text-slate-500">Belum ada bukti dipilih.</div>
         </div>
+        <div class="bg-indigo-50/60 p-3.5 rounded-xl border border-indigo-200/80 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-bold text-slate-800 uppercase tracking-wider">Preferensi Default Periode User (Opsional)</p>
+            <span class="text-[10px] text-indigo-700 font-medium">Override Global saat User Login</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Grafik Batang (Dari - Sampai)</label>
+              <div class="flex items-center gap-1">
+                <input type="month" id="usr-def-bar-start" class="w-full px-2 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px]" />
+                <span class="text-slate-400">-</span>
+                <input type="month" id="usr-def-bar-end" class="w-full px-2 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px]" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Donut Chart (Bulan)</label>
+              <input type="month" id="usr-def-donut-month" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px]" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Matriks IPL (Dari - Sampai)</label>
+              <div class="flex items-center gap-1">
+                <input type="month" id="usr-def-matrix-start" class="w-full px-2 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px]" />
+                <span class="text-slate-400">-</span>
+                <input type="month" id="usr-def-matrix-end" class="w-full px-2 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px]" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Progres Iuran per RT (Bulan)</label>
+              <input type="month" id="usr-def-rt-month" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px]" />
+            </div>
+          </div>
+        </div>
+
         <div class="pt-2 flex justify-end gap-2">
           <button type="button" onclick="closeModal('modal-unit-transaksi')" class="px-4 py-2 text-slate-600">Batal</button>
           <button type="submit" id="btn-submit-unit-trx" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white rounded-xl transition">Simpan</button>
@@ -1595,6 +1771,39 @@
           <input type="file" id="ipl-trx-bukti-file" accept="image/*,.pdf" onchange="handleBuktiFileChange(event, 'ipl')" class="block w-full text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100" />
           <div id="ipl-trx-bukti-status" class="text-[11px] text-slate-500">Belum ada bukti dipilih.</div>
         </div>
+        <div class="bg-indigo-50/60 p-3.5 rounded-xl border border-indigo-200/80 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-bold text-slate-800 uppercase tracking-wider">Preferensi Default Periode User (Opsional)</p>
+            <span class="text-[10px] text-indigo-700 font-medium">Override Global saat User Login</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Grafik Batang (Dari - Sampai)</label>
+              <div class="flex items-center gap-1">
+                <input type="month" id="usr-def-bar-start" class="w-full px-2 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px]" />
+                <span class="text-slate-400">-</span>
+                <input type="month" id="usr-def-bar-end" class="w-full px-2 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px]" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Donut Chart (Bulan)</label>
+              <input type="month" id="usr-def-donut-month" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px]" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Matriks IPL (Dari - Sampai)</label>
+              <div class="flex items-center gap-1">
+                <input type="month" id="usr-def-matrix-start" class="w-full px-2 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px]" />
+                <span class="text-slate-400">-</span>
+                <input type="month" id="usr-def-matrix-end" class="w-full px-2 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px]" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Progres Iuran per RT (Bulan)</label>
+              <input type="month" id="usr-def-rt-month" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px]" />
+            </div>
+          </div>
+        </div>
+
         <div class="pt-2 flex justify-end gap-2">
           <button type="button" onclick="closeModal('modal-ipl-transaksi')" class="px-4 py-2 text-slate-600">Batal</button>
           <button type="submit" id="btn-submit-ipl-trx" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white rounded-xl transition">Simpan</button>
@@ -1630,6 +1839,39 @@
             <option value="KONTRAK">Kontrak</option>
           </select>
         </div>
+        <div class="bg-indigo-50/60 p-3.5 rounded-xl border border-indigo-200/80 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-bold text-slate-800 uppercase tracking-wider">Preferensi Default Periode User (Opsional)</p>
+            <span class="text-[10px] text-indigo-700 font-medium">Override Global saat User Login</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Grafik Batang (Dari - Sampai)</label>
+              <div class="flex items-center gap-1">
+                <input type="month" id="usr-def-bar-start" class="w-full px-2 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px]" />
+                <span class="text-slate-400">-</span>
+                <input type="month" id="usr-def-bar-end" class="w-full px-2 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px]" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Donut Chart (Bulan)</label>
+              <input type="month" id="usr-def-donut-month" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px]" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Matriks IPL (Dari - Sampai)</label>
+              <div class="flex items-center gap-1">
+                <input type="month" id="usr-def-matrix-start" class="w-full px-2 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px]" />
+                <span class="text-slate-400">-</span>
+                <input type="month" id="usr-def-matrix-end" class="w-full px-2 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px]" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Progres Iuran per RT (Bulan)</label>
+              <input type="month" id="usr-def-rt-month" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px]" />
+            </div>
+          </div>
+        </div>
+
         <div class="pt-2 flex justify-end gap-2">
           <button type="button" onclick="closeModal('modal-warga')" class="px-4 py-2 text-slate-600">Batal</button>
           <button type="submit" class="px-4 py-2 bg-emerald-600 text-white rounded-xl">Simpan Perubahan</button>
@@ -1703,6 +1945,39 @@
           </div>
         </div>
 
+        <div class="bg-indigo-50/60 p-3.5 rounded-xl border border-indigo-200/80 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-bold text-slate-800 uppercase tracking-wider">Preferensi Default Periode User (Opsional)</p>
+            <span class="text-[10px] text-indigo-700 font-medium">Override Global saat User Login</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Grafik Batang (Dari - Sampai)</label>
+              <div class="flex items-center gap-1">
+                <input type="month" id="usr-def-bar-start" class="w-full px-2 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px]" />
+                <span class="text-slate-400">-</span>
+                <input type="month" id="usr-def-bar-end" class="w-full px-2 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px]" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Donut Chart (Bulan)</label>
+              <input type="month" id="usr-def-donut-month" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px]" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Matriks IPL (Dari - Sampai)</label>
+              <div class="flex items-center gap-1">
+                <input type="month" id="usr-def-matrix-start" class="w-full px-2 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px]" />
+                <span class="text-slate-400">-</span>
+                <input type="month" id="usr-def-matrix-end" class="w-full px-2 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px]" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Progres Iuran per RT (Bulan)</label>
+              <input type="month" id="usr-def-rt-month" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px]" />
+            </div>
+          </div>
+        </div>
+
         <div class="pt-2 flex justify-end gap-2">
           <button type="button" onclick="closeModal('modal-user-form')" class="px-4 py-2 text-slate-600">Batal</button>
           <button type="submit" class="px-4 py-2 bg-emerald-600 text-white rounded-xl">Simpan User</button>
@@ -1732,6 +2007,196 @@
     const MAX_BUKTI_SIZE_BYTES = 1.5 * 1024 * 1024; // 1.5 MB
 
     const ALL_RT_CODES = ['RT 01', 'RT 02', 'RT 03', 'RT 04', 'RT 05', 'RT 06', 'RT 07', 'RT 08', 'RT 09'];
+
+    const STORAGE_DEFAULT_PERIOD_KEY = "rw025_default_period_config_v1";
+
+    let defaultPeriodConfig = {
+      barMode: 'monthly',
+      barStart: '2026-06',
+      barEnd: '2026-11',
+      donutMonth: '2026-11',
+      matrixMode: 'monthly',
+      matrixStart: '2026-06',
+      matrixEnd: '2026-11',
+      rtProgressMonth: '2026-11'
+    };
+
+    function loadDefaultPeriodConfig() {
+      try {
+        const raw = localStorage.getItem(STORAGE_DEFAULT_PERIOD_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          defaultPeriodConfig = { ...defaultPeriodConfig, ...parsed };
+        }
+      } catch (e) {
+        console.warn('Gagal memuat konfigurasi default periode:', e);
+      }
+    }
+
+    function persistDefaultPeriodConfig() {
+      try {
+        localStorage.setItem(STORAGE_DEFAULT_PERIOD_KEY, JSON.stringify(defaultPeriodConfig));
+      } catch (e) {
+        console.warn('Gagal menyimpan konfigurasi default periode:', e);
+      }
+    }
+
+    function getEffectiveDefaultPeriodConfig(userObj = currentUser) {
+      const base = { ...defaultPeriodConfig };
+      const uPeriod = userObj?.defaultPeriod || userObj?.permissions?.defaultPeriod;
+      if (uPeriod && typeof uPeriod === 'object') {
+        if (uPeriod.barStart) base.barStart = uPeriod.barStart;
+        if (uPeriod.barEnd) base.barEnd = uPeriod.barEnd;
+        if (uPeriod.donutMonth) base.donutMonth = uPeriod.donutMonth;
+        if (uPeriod.matrixStart) base.matrixStart = uPeriod.matrixStart;
+        if (uPeriod.matrixEnd) base.matrixEnd = uPeriod.matrixEnd;
+        if (uPeriod.rtProgressMonth) base.rtProgressMonth = uPeriod.rtProgressMonth;
+      }
+      return base;
+    }
+
+    function applyDefaultPeriodToAllModules(userObj = currentUser) {
+      const cfg = getEffectiveDefaultPeriodConfig(userObj);
+
+      dashChartMode = cfg.barMode || 'monthly';
+      dashChartStart = cfg.barStart || '2026-06';
+      dashChartEnd = cfg.barEnd || '2026-11';
+
+      unitChartMode = cfg.barMode || 'monthly';
+      unitChartStart = cfg.barStart || '2026-06';
+      unitChartEnd = cfg.barEnd || '2026-11';
+
+      iplChartMode = cfg.barMode || 'monthly';
+      iplChartStart = cfg.barStart || '2026-06';
+      iplChartEnd = cfg.barEnd || '2026-11';
+
+      ['chart-mode-dash', 'chart-mode-unit', 'chart-mode-ipl'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = cfg.barMode || 'monthly';
+      });
+
+      [
+        'dash-income-filter-month',
+        'dash-expense-filter-month',
+        'unit-income-filter-month',
+        'unit-expense-filter-month',
+        'ipl-income-filter-month',
+        'ipl-expense-filter-month'
+      ].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && cfg.donutMonth) el.value = cfg.donutMonth;
+      });
+
+      iuranFilterMode = cfg.matrixMode || 'monthly';
+      iuranRangeStart = cfg.matrixStart || '2026-06';
+      iuranRangeEnd = cfg.matrixEnd || '2026-11';
+      const matrixModeEl = document.getElementById('iuran-filter-mode');
+      if (matrixModeEl) matrixModeEl.value = iuranFilterMode;
+
+      ['rt-progress-month', 'ipl-rt-progress-month'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && cfg.rtProgressMonth) el.value = cfg.rtProgressMonth;
+      });
+    }
+
+    function renderDefaultPeriodSettingsForm() {
+      const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+      setVal('cfg-def-bar-mode', defaultPeriodConfig.barMode);
+      onDefaultBarModeConfigChange(false);
+      setVal('cfg-def-bar-start', defaultPeriodConfig.barStart);
+      setVal('cfg-def-bar-end', defaultPeriodConfig.barEnd);
+
+      setVal('cfg-def-donut-month', defaultPeriodConfig.donutMonth);
+
+      setVal('cfg-def-matrix-mode', defaultPeriodConfig.matrixMode);
+      onDefaultMatrixModeConfigChange(false);
+      setVal('cfg-def-matrix-start', defaultPeriodConfig.matrixStart);
+      setVal('cfg-def-matrix-end', defaultPeriodConfig.matrixEnd);
+
+      setVal('cfg-def-rt-progress-month', defaultPeriodConfig.rtProgressMonth);
+    }
+
+    function onDefaultBarModeConfigChange(resetSample = true) {
+      const mode = document.getElementById('cfg-def-bar-mode')?.value || 'monthly';
+      const sEl = document.getElementById('cfg-def-bar-start');
+      const eEl = document.getElementById('cfg-def-bar-end');
+      if (!sEl || !eEl) return;
+      if (mode === 'monthly') {
+        sEl.type = 'month'; eEl.type = 'month';
+        if (resetSample) { sEl.value = '2026-06'; eEl.value = '2026-11'; }
+      } else if (mode === 'yearly') {
+        sEl.type = 'number'; eEl.type = 'number';
+        if (resetSample) { sEl.value = '2024'; eEl.value = '2026'; }
+      } else {
+        sEl.type = 'date'; eEl.type = 'date';
+        if (resetSample) { sEl.value = '2026-11-01'; eEl.value = '2026-11-30'; }
+      }
+    }
+
+    function onDefaultMatrixModeConfigChange(resetSample = true) {
+      const mode = document.getElementById('cfg-def-matrix-mode')?.value || 'monthly';
+      const sEl = document.getElementById('cfg-def-matrix-start');
+      const eEl = document.getElementById('cfg-def-matrix-end');
+      if (!sEl || !eEl) return;
+      if (mode === 'monthly') {
+        sEl.type = 'month'; eEl.type = 'month';
+        if (resetSample) { sEl.value = '2026-06'; eEl.value = '2026-11'; }
+      } else if (mode === 'yearly') {
+        sEl.type = 'number'; eEl.type = 'number';
+        if (resetSample) { sEl.value = '2024'; eEl.value = '2026'; }
+      } else {
+        sEl.type = 'date'; eEl.type = 'date';
+        if (resetSample) { sEl.value = '2026-11-01'; eEl.value = '2026-11-30'; }
+      }
+    }
+
+    async function saveDefaultPeriodSettings() {
+      const barMode = document.getElementById('cfg-def-bar-mode').value;
+      const barStart = document.getElementById('cfg-def-bar-start').value;
+      const barEnd = document.getElementById('cfg-def-bar-end').value;
+      const donutMonth = document.getElementById('cfg-def-donut-month').value;
+      const matrixMode = document.getElementById('cfg-def-matrix-mode').value;
+      const matrixStart = document.getElementById('cfg-def-matrix-start').value;
+      const matrixEnd = document.getElementById('cfg-def-matrix-end').value;
+      const rtProgressMonth = document.getElementById('cfg-def-rt-progress-month').value;
+
+      if (barStart > barEnd || matrixStart > matrixEnd) {
+        alert('Periode awal tidak boleh lebih besar dari periode akhir.');
+        return;
+      }
+
+      defaultPeriodConfig = {
+        barMode, barStart, barEnd,
+        donutMonth,
+        matrixMode, matrixStart, matrixEnd,
+        rtProgressMonth
+      };
+
+      persistDefaultPeriodConfig();
+      applyDefaultPeriodToAllModules(currentUser);
+      refreshAll();
+      await saveUsersToCloud();
+      alert('Tampilan default periode berhasil disimpan dan diterapkan ke Grafik Batang, Donut Chart, Matriks IPL, dan Progres Iuran per RT!');
+    }
+
+    async function resetDefaultPeriodSettings() {
+      defaultPeriodConfig = {
+        barMode: 'monthly',
+        barStart: '2026-06',
+        barEnd: '2026-11',
+        donutMonth: '2026-11',
+        matrixMode: 'monthly',
+        matrixStart: '2026-06',
+        matrixEnd: '2026-11',
+        rtProgressMonth: '2026-11'
+      };
+      persistDefaultPeriodConfig();
+      renderDefaultPeriodSettingsForm();
+      applyDefaultPeriodToAllModules(currentUser);
+      refreshAll();
+      await saveUsersToCloud();
+    }
+
 
     const DEFAULT_RT_IPL_TARGETS = {
       'RT 01': 3000000,
@@ -4079,6 +4544,12 @@
                 persistRtIplSettingsToLocal();
                 return;
               }
+              if (u.ID === 'SYS-DEFAULT-PERIOD-CONFIG') {
+                const cfg = typeof u.Permissions === 'object' && u.Permissions !== null ? u.Permissions : {};
+                defaultPeriodConfig = { ...defaultPeriodConfig, ...cfg };
+                persistDefaultPeriodConfig();
+                return;
+              }
               const rawPerm = typeof u.Permissions === "object" && u.Permissions !== null ? u.Permissions : {};
               const allowedPosArr = Array.isArray(rawPerm.allowedPos)
                 ? rawPerm.allowedPos
@@ -4104,6 +4575,8 @@
             if (loadedUsers.length > 0) {
               userList = loadedUsers;
             }
+            renderDefaultPeriodSettingsForm();
+            applyDefaultPeriodToAllModules(currentUser);
           }
         } catch (uErr) {
           console.warn("Users load warning:", uErr);
@@ -4263,6 +4736,15 @@
             targets: { ...rtIplTargets },
             matrixPayments: { ...rtIplMatrixPayments }
           }
+        });
+        usersPayload.push({
+          id: 'SYS-DEFAULT-PERIOD-CONFIG',
+          nama: 'System Default Period Config',
+          email: 'system.period@tamancikas.id',
+          password: '-',
+          role: 'SystemConfig',
+          menus: [],
+          permissions: { ...defaultPeriodConfig }
         });
         await sbRpc("sync_users", { payload: usersPayload });
         setSyncStatus('connected', 'Tersimpan');
@@ -4588,6 +5070,7 @@
         syncPosKeuanganDropdowns();
         renderTransactionDateLockSettings();
         renderNavigation();
+        applyDefaultPeriodToAllModules(currentUser);
         const firstAllowed = found.menus[0] || 'dashboard';
         switchTab(firstAllowed);
         refreshAll();
@@ -4602,6 +5085,7 @@
       syncPosKeuanganDropdowns();
       renderTransactionDateLockSettings();
       renderNavigation();
+        applyDefaultPeriodToAllModules(currentUser);
       const guestCfg = getGuestRoleConfig();
       const firstAllowed = (guestCfg && guestCfg.menus && guestCfg.menus[0]) ? guestCfg.menus[0] : 'dashboard';
       switchTab(firstAllowed);
@@ -6120,6 +6604,9 @@
       renderMasterFinanceSettings();
       renderRtIplTargetsSettings();
       renderTransactionDateLockSettings();
+      loadDefaultPeriodConfig();
+      renderDefaultPeriodSettingsForm();
+      applyDefaultPeriodToAllModules(currentUser);
       loadAllData();
     });
   </script>
