@@ -2859,7 +2859,7 @@
       return { items, grandMasuk, grandKeluar, grandSaldo };
     }
 
-    function renderPosKeuanganKpiGrid(containerId, { includeKepatuhanIpl = false } = {}) {
+    function renderPosKeuanganKpiGrid(containerId, { includeKepatuhanIpl = false, iplMonthKey = null } = {}) {
       const container = document.getElementById(containerId);
       if (!container) return;
 
@@ -2911,7 +2911,12 @@
       });
 
       if (includeKepatuhanIpl) {
-        const kepatuhan = calculateCurrentMonthIplCompliance();
+        const selectedIplMonth =
+          iplMonthKey ||
+          document.getElementById('rt-progress-month')?.value ||
+          defaultPeriodConfig?.rtProgressMonth ||
+          CURRENT_MONTH_KEY;
+        const kepatuhan = calculateCurrentMonthIplCompliance(selectedIplMonth);
         cardsHtml += `
           <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
             <div>
@@ -5684,7 +5689,15 @@
 
     // --- RENDER DASHBOARD KAS RW ---
     function renderDashboard() {
-      renderPosKeuanganKpiGrid('dashboard-kpi-grid', { includeKepatuhanIpl: true });
+      const rtMonth =
+        document.getElementById('rt-progress-month')?.value ||
+        defaultPeriodConfig?.rtProgressMonth ||
+        CURRENT_MONTH_KEY;
+
+      renderPosKeuanganKpiGrid('dashboard-kpi-grid', {
+        includeKepatuhanIpl: true,
+        iplMonthKey: rtMonth
+      });
 
       const mode = dashChartMode;
       const buckets = getChartBuckets(mode, dashChartStart, dashChartEnd);
@@ -5716,7 +5729,6 @@
         </div>`).join('');
 
       // Progres Iuran per RT berdasarkan target nominal IPL bulanan masing-masing RT
-      const rtMonth = document.getElementById('rt-progress-month').value || CURRENT_MONTH_KEY;
       document.getElementById('rt-progress-subtitle').textContent = `Periode: ${formatMonthName(rtMonth)}`;
       document.getElementById('rt-progress-list').innerHTML = ALL_RT_CODES.map(rt => {
         const targetRt = getRtIplTarget(rt);
@@ -6281,7 +6293,12 @@
       document.getElementById('ipl-mod-kpi-in').textContent = formatCurr(iplIn);
       document.getElementById('ipl-mod-kpi-out').textContent = formatCurr(iplOut);
 
-      const kepatuhan = calculateCurrentMonthIplCompliance();
+      const rtMonth =
+        document.getElementById('ipl-rt-progress-month')?.value ||
+        defaultPeriodConfig?.rtProgressMonth ||
+        CURRENT_MONTH_KEY;
+
+      const kepatuhan = calculateCurrentMonthIplCompliance(rtMonth);
       document.getElementById('ipl-mod-kpi-kepatuhan').textContent = `${kepatuhan.pct}%`;
       document.getElementById('ipl-mod-kpi-kepatuhan-detail').textContent = `${formatMonthName(kepatuhan.monthKey)}: ${formatCurr(kepatuhan.totalPaid)} / ${formatCurr(kepatuhan.totalTarget)}`;
 
@@ -6315,7 +6332,6 @@
         </div>`).join('');
 
       // Progres Iuran per RT di Module IPL (sinkron dengan target & Matriks IPL)
-      const rtMonth = document.getElementById('ipl-rt-progress-month').value || CURRENT_MONTH_KEY;
       document.getElementById('ipl-rt-progress-subtitle').textContent = `Periode: ${formatMonthName(rtMonth)}`;
       document.getElementById('ipl-rt-progress-list').innerHTML = ALL_RT_CODES.map(rt => {
         const targetRt = getRtIplTarget(rt);
